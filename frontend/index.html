@@ -4,765 +4,906 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpaceShare — Your Space. Your Asset. Your Income.</title>
-<meta name="description" content="SpaceShare is a peer-to-peer residential marketplace for unused parking spaces and private EV chargers. Discover, book, and earn within your neighbourhood— launching in Delhi NCR.">
+<meta name="description" content="SpaceShare is a peer-to-peer residential marketplace for unused parking spaces and private EV chargers. Discover, book, and earn within your neighbourhood — launching in Delhi NCR.">
 <meta name="theme-color" content="#1F3D2B">
 <meta property="og:title" content="SpaceShare — Your Space. Your Asset. Your Income.">
 <meta property="og:description" content="Rent out your unused parking space or EV charger. Discover, book, and earn within your neighbourhood.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"> <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 
 </head>
 <body>
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
-<div class="container nav-inner">
-<a href="#/" class="brand" data-route="#/">
-<span class="logo-mark" role="img" aria-label="SpaceShare logo"></span><span class="logo-word" role="img" aria-label="SpaceShare"></span>
-</a>
-<nav class="nav-links" aria-label="Primary">
-<a href="#marketplace" data-scroll="marketplace">Explore Spaces</a>
-<a href="#marketplace" data-scroll="marketplace" data-cat="ev">EV Charging</a>
-<a href="#trip-planner" data-scroll="trip-planner">Trip Planner</a>
-<a href="#host" data-scroll="host">List Your Space</a>
-<a href="#how" data-scroll="how">How It Works</a>
-</nav>
-<div class="nav-cta">
-<button class="login" data-auth>Login</button>
-<button class="getstarted" data-scroll="host">Get Started</button>
-<button class="user-chip" id="userChip" hidden data-route="#/dashboard"></button>
-<button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-</button>
-</div>
-</div>
+  <div class="container nav-inner">
+    <a href="#/" class="brand" data-route="#/">
+      <span class="logo-mark" role="img" aria-label="SpaceShare logo"></span><span class="logo-word" role="img" aria-label="SpaceShare"></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#marketplace" data-scroll="marketplace">Explore Spaces</a>
+      <a href="#marketplace" data-scroll="marketplace" data-cat="ev">EV Charging</a>
+      <a href="#trip-planner" data-scroll="trip-planner">Trip Planner</a>
+      <a href="#host" data-scroll="host">List Your Space</a>
+      <a href="#host" data-scroll="host" data-cat="ev">List Your EV Charger</a>
+      <a href="#how" data-scroll="how">How It Works</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="login" data-auth>Login</button>
+      <button class="getstarted" data-scroll="host">Get Started</button>
+      <button class="user-chip" id="userChip" hidden data-route="#/dashboard"></button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
+
 <!-- mobile menu -->
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-<div class="mm-top">
-<a href="#/" class="brand" data-route="#/">
-<span class="logo-mark" role="img" aria-label="SpaceShare logo"></span><span class="logo-word" role="img" aria-label="SpaceShare"></span>
-</a>
-<button class="icon-btn" id="mmClose" aria-label="Close menu" style="color:#fff">
-<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-</button>
+  <div class="mm-top">
+    <a href="#/" class="brand" data-route="#/">
+      <span class="logo-mark" role="img" aria-label="SpaceShare logo"></span><span class="logo-word" role="img" aria-label="SpaceShare"></span>
+    </a>
+    <button class="icon-btn" id="mmClose" aria-label="Close menu" style="color:#fff">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="mm-links" aria-label="Mobile">
+    <a href="#marketplace" data-scroll="marketplace" style="transition-delay:.05s">Explore Spaces <span aria-hidden="true">→</span></a>
+    <a href="#marketplace" data-scroll="marketplace" data-cat="ev" style="transition-delay:.1s">EV Charging <span aria-hidden="true">→</span></a>
+    <a href="#trip-planner" data-scroll="trip-planner" style="transition-delay:.13s">Trip Planner <span aria-hidden="true">→</span></a>
+    <a href="#host" data-scroll="host" style="transition-delay:.15s">List Your Space <span aria-hidden="true">→</span></a>
+    <a href="#how" data-scroll="how" style="transition-delay:.2s">How It Works <span aria-hidden="true">→</span></a>
+    <a href="#/dashboard" data-route="#/dashboard" style="transition-delay:.25s">Dashboard <span aria-hidden="true">→</span></a>
+  </nav>
+  <div class="mm-ctas">
+    <span class="demo-pill" style="align-self:flex-start">Prototype · Sample Data</span>
+    <button class="btn btn-lime btn-lg btn-block" data-scroll="host">Start Earning</button>
+    <button class="btn btn-ghost-dark btn-lg btn-block" data-auth>Login</button>
+  </div>
 </div>
-<nav class="mm-links" aria-label="Mobile">
-<a href="#marketplace" data-scroll="marketplace" style="transition-delay:.05s">Explore Spaces <span aria-hidden="true">→</span></a>
-<a href="#marketplace" data-scroll="marketplace" data-cat="ev" style="transition-delay:.1s">EV Charging <span aria-hidden="true">→</span></a>
-<a href="#trip-planner" data-scroll="trip-planner" style="transition-delay:.13s">Trip Planner <spanaria-hidden="true">→</span></a>
-<a href="#host" data-scroll="host" style="transition-delay:.15s">List Your Space <span aria-hidden="true">→</span></a>
-<a href="#how" data-scroll="how" style="transition-delay:.2s">How It Works <span aria-hidden="true">→</span></a>
-<a href="#/dashboard" data-route="#/dashboard" style="transition-delay:.25s">Dashboard <spanaria-hidden="true">→</span></a>
-</nav>
-<div class="mm-ctas">
-<span class="demo-pill" style="align-self:flex-start">Prototype · Sample Data</span>
-<button class="btn btn-lime btn-lg btn-block" data-scroll="host">Start Earning</button>
-<button class="btn btn-ghost-dark btn-lg btn-block" data-auth>Login</button>
-</div>
-</div>
+
 <!-- ============ HOME VIEW ============ -->
 <main id="viewHome">
-<!-- HERO -->
-<section class="hero" id="top">
-<div class="hero-bg" aria-hidden="true">
-<div class="grid-lines"></div>
-<div class="glow-a"></div>
-<div class="glow-b"></div>
-</div>
-<div class="container hero-inner">
-<div class="hero-copy">
-<span class="badge badge-lime badge-note reveal">🚀 Now onboarding hosts across Delhi NCR</span>
-<h1 class="h-display reveal d1">Your Empty
-<span class="hl">Space<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 40 4, 90 3, 197 8"/></svg></span><br>
-Is Someone&rsquo;s Next Destination.</h1>
-<p class="hero-sub reveal d2">A connected marketplace for EV charging, bookable parking andintelligent road-trip planning.</p>
-<div class="hero-ctas reveal d3">
-<button class="btn btn-lime btn-lg" data-scroll="marketplace">Explore Spaces
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-</button>
-<button class="btn btn-ghost-dark btn-lg rent-space-cta" data-scroll="host">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9 19.5v-5h6v5"/><path d="M8 9h8"/></svg>
-Rent Your Space
-</button>
-</div>
-<div class="hero-trust reveal d4">
-<div class="avatars" aria-hidden="true">
-<span class="avatar">AK</span><span class="avatar">SM</span><span class="avatar">RP</span><span class="avatar more">+</span>
-</div>
-<span><b>4.9★</b> average listing rating · <b>12,400+</b> residents across Delhi NCR</span>
-</div>
-<span class="sample-note reveal d4" style="color:rgba(255,255,255,.5)">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
-Prototype preview — listings, ratings and figures are illustrative sample data.
-</span>
-</div>
-<div class="hero-visual" aria-hidden="true">
-<div class="hv-photo">
-<img id="heroImg" alt="Modern residential parking facility" loading="eager">
-<div class="hv-caption">
-<span class="loc">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-Palm Greens Society · Dwarka, New Delhi
-</span>
-<span class="live"><span class="pulse-dot"></span> LIVE</span>
-</div>
-</div>
-<div class="hv-accent"><b>₹5,000+</b><span>Monthly potential</span></div>
-<div class="float-card fc-1">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16v-5.5a2.5 2.5 0 0 1 5 0V16"/><path d="M7 4V2m10 2V2"/></svg></div>
-<div><b>Parking available nearby</b><span>2 min walk · Dwarka Sec 6</span></div>
-</div>
-<div class="float-card fc-2">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div>
-<div><b>EV Charger available</b><span>7.4 kW · Type 2 · ₹12/kWh</span></div>
-</div>
-<div class="float-card fc-3">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div>
-<div><b>Earn ₹5,000+/month</b><span>From your idle space</span></div>
-</div>
-<div class="float-card fc-4">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3 8 3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-<div><b>Trusted neighbourhood listings</b><span>Verified hosts &amp; guests</span></div>
-</div>
-</div>
-</div>
-</section>
-<!-- SEARCH PANEL -->
-<section class="search-panel" aria-hidden="true" hidden></section>
-<!-- FIVE IMMERSIVE SPACESHARE EXPERIENCES -->
-<section class="ss-showcase" aria-label="Explore five SpaceShare experiences">
-<div class="ss-showcase-heading">
-<span class="ss-showcase-eyebrow"><span></span> ONE CONNECTED MARKETPLACE</span>
-<h2>Make space for <em>what’s next.</em></h2>
-<p>Five simple ways to park, charge, share and keep moving.</p>
-<span class="ss-showcase-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-66"/></svg> Hover over a card to explore</span>
-</div>
-<div class="ss-showcase-list">
-<article class="ss-showcase-row" data-showcase="01">
-<div class="ss-showcase-copy">
-<span class="ss-showcase-number">SPACE SHARE <i>01 / 05</i></span>
-<h3>Rent Your Space</h3>
-<p class="ss-showcase-lead">Your unused parking spot can become someone’s favourite arrival point.</p>
-<p class="ss-showcase-desc">Share a parking bay in your building or neighbourhood, set your availability and let nearby drivers book it.</p>
-<a class="ss-showcase-cta" href="#host" data-scroll="host">List your space <span aria-hidden="true">↗</span></a>
-</div>
-<div class="ss-showcase-visual">
-<img src="images/showcase-01.webp" alt="Rent Your Space — SpaceShare electric mobility experience" loading="lazy">
-<span class="ss-visual-orb" aria-hidden="true"></span>
-<span class="ss-visual-caption">A PLACE TO PARK</span>
-</div>
-</article>
-<article class="ss-showcase-row ss-feature-reverse" data-showcase="02">
-<div class="ss-showcase-copy">
-<span class="ss-showcase-number">SPACE SHARE <i>02 / 05</i></span>
-<h3>Explore Parking</h3>
-<p class="ss-showcase-lead">A good parking spot makes the whole day feel easier.</p>
-<p class="ss-showcase-desc">Discover bookable spaces close to home, work or the places you’re heading to.</p>
-<a class="ss-showcase-cta" href="#marketplace" data-scroll="marketplace">Explore parking <span aria-hidden="true">↗</span></a>
-</div>
-<div class="ss-showcase-visual">
-<img src="images/showcase-02.webp" alt="Explore Parking — SpaceShare electric mobility experience" loading="lazy">
-<span class="ss-visual-orb" aria-hidden="true"></span>
-<span class="ss-visual-caption">SPACE THAT WORKS</span>
-</div>
-</article>
-<article class="ss-showcase-row" data-showcase="03">
-<div class="ss-showcase-copy">
-<span class="ss-showcase-number">SPACE SHARE <i>03 / 05</i></span>
-<h3>Rent Your EV Charger</h3>
-<p class="ss-showcase-lead">Make your home charger useful even when you’re not using it.</p>
-<p class="ss-showcase-desc">Share your compatible EV charging point, choose when it’s available and welcome drivers nearby.</p>
-<a class="ss-showcase-cta" href="#host" data-scroll="host">List your charger <span aria-hidden="true">↗</span></a>
-</div>
-<div class="ss-showcase-visual">
-<img src="images/showcase-03.webp" alt="Rent Your EV Charger — SpaceShare electric mobility experience" loading="lazy">
-<span class="ss-visual-orb" aria-hidden="true"></span>
-<span class="ss-visual-caption">CHARGE & SHARE</span>
-</div>
-</article>
-<article class="ss-showcase-row ss-feature-reverse" data-showcase="04">
-<div class="ss-showcase-copy">
-<span class="ss-showcase-number">SPACE SHARE <i>04 / 05</i></span>
-<h3>Explore EV Charging</h3>
-<p class="ss-showcase-lead">Find a charge when you need one — without the guesswork.</p>
-<p class="ss-showcase-desc">Browse charging locations and compare the details that matter before you plug in.</p>
-<a class="ss-showcase-cta" href="#marketplace" data-scroll="marketplace">Find a charger <span aria-hidden="true">↗</span></a>
-</div>
-<div class="ss-showcase-visual">
-<img src="images/showcase-04.webp" alt="Explore EV Charging — SpaceShare electric mobility experience" loading="lazy">
-<span class="ss-visual-orb" aria-hidden="true"></span>
-<span class="ss-visual-caption">CHARGING, CONNECTED</span>
-</div>
-</article>
-<article class="ss-showcase-row" data-showcase="05">
-<div class="ss-showcase-copy">
-<span class="ss-showcase-number">SPACE SHARE <i>05 / 05</i></span>
-<h3>Trip Planner</h3>
-<p class="ss-showcase-lead">The open road, with a charging plan already in place.</p>
-<p class="ss-showcase-desc">Map out your EV journey with estimated energy needs and suggested charging stops along the way.</p>
-<a class="ss-showcase-cta" href="#trip-planner" data-scroll="trip-planner">Plan a trip <span aria-hidden="true">↗</span></a>
-</div>
-<div class="ss-showcase-visual">
-<img src="images/showcase-05.webp" alt="TripPlanner — SpaceShare electric mobility experience" loading="lazy">
-<span class="ss-visual-orb" aria-hidden="true"></span>
-<span class="ss-visual-caption">GO FURTHER</span>
-</div>
-</article>
-</div>
-</section>
-<!-- SPACESHARE IN MOTION -->
-<section class="section ss-motion" id="motion" aria-label="SpaceShare in motion">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="ssCg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BB6FF"/><stop offset="1" stop-color="#1B6FD1"/></linearGradient>
-<linearGradient id="ssBgN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3F63"/><stop offset="1" stop-color="#1F5A45"/></linearGradient>
-<linearGradient id="ssBat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1B6FD1"/><stop offset="1" stop-color="#22E08A"/></linearGradient>
-<symbol id="ssCar" viewBox="0 0 120 52"><path d="M4 38v-9c0-3 2-5 5-6l17-4 13-12c2-2 5-3 8-3h24c4 0 7 1 9 4l11 11 16 4c4 1 6 4 6 8v7c0 2-2 4-4 4H8c-2 0-4-2-4-4Z" fill="url(#ssCg)"/><path d="M43 21l9-9c1-1 3-2 5-2h17c2 0 4 1 5 2l9 9Z" fill="#D9F3FF"/><rect x="107" y="28" width="9" height="4" rx="2" fill="#FFF3B0"/><rect x="4" y="29" width="5" height="4" rx="2" fill="#FF5A5A"/><circle cx="30" cy="40" r="9" fill="#0E3F63" stroke="#fff" stroke-width="3"/><circlecx="92" cy="40" r="9" fill="#0E3F63" stroke="#fff" stroke-width="3"/></symbol>
-</defs></svg>
-<div class="container">
-<div class="sec-head center reveal">
-<span class="eyebrow"><span class="dot"></span> SpaceShare in motion</span>
-<h2 class="h-sec">Park. Charge. <span class="trip-highlight">Go further.</span></h2>
-<p class="h-sub">Three moments that make up every SpaceShare journey.</p>
-</div>
-<div class="ss-motion-grid">
-<article class="ss-sc reveal">
-<svg class="sc-svg" viewBox="0 0 400 240" role="img" aria-label="Animation: a car pulls into abooked parking bay">
-<rect width="400" height="240" fill="url(#ssBgN)"/>
-<g fill="#1B4A66" opacity=".75"><rect x="26" y="74" width="48" height="118"/><rect x="82"y="40" width="60" height="152"/><rect x="150" y="92" width="42" height="100"/></g>
-<g fill="#7CF0C3" opacity=".45"><rect x="96" y="56" width="10" height="10"/><rect x="116"y="56" width="10" height="10"/><rect x="96" y="80" width="10" height="10"/><rect x="116" y="80" width="10" height="10"/></g>
-<rect y="190" width="400" height="50" fill="#142B20"/>
-<rect class="pk-bay" x="236" y="198" width="124" height="34" rx="4" fill="none" stroke="#7CF0C3" stroke-width="2.5" stroke-dasharray="7 5"/>
-<rect x="372" y="128" width="4" height="66" fill="#CFE8DA"/><rect x="356" y="94" width="36" height="36" rx="8" fill="#22C08A"/><text x="374" y="121" text-anchor="middle" font-size="24" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">P</text>
-<g transform="translate(0,150)"><g class="pk-car"><use href="#ssCar" width="120" height="52"/></g></g>
-<g class="pk-chip"><rect x="96" y="16" width="208" height="34" rx="17" fill="#fff"/><text x="200" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#0E3F63" font-family="Manrope,sans-serif">✓ Spot booked · ₹50/hr</text></g>
-</svg>
-<div class="ss-sc-body"><span class="ss-sc-tag">PARK</span><h3>Pull in. It’s already yours.</h3><p>Reserve a verified space near your destination before you arrive.</p></div>
-</article>
-<article class="ss-sc reveal d1">
-<svg class="sc-svg" viewBox="0 0 400 240" role="img" aria-label="Animation: an EV plugs in and charges">
-<rect width="400" height="240" fill="url(#ssBgN)"/>
-<rect y="70" width="400" height="120" fill="#17405A" opacity=".55"/>
-<rect y="190" width="400" height="50" fill="#142B20"/>
-<g transform="translate(318,112)"><rect width="34" height="82" rx="8" fill="#fff"/><rect x="5" y="8" width="24" height="28" rx="4" fill="#1B6FD1"/><path class="ch-bolt" d="M19 12 11 24h6l-2 10 9-14h-6z" fill="#7CF0C3"/><circle cx="17" cy="48" r="3" fill="#22C08A"/><rect x="-4" y="78" width="42" height="6" rx="3" fill="#CFE8DA"/></g>
-<g transform="translate(0,150)"><g class="ch-car"><use href="#ssCar" width="120" height="52"/></g></g>
-<path class="ch-cable" d="M322 168 C300 168 294 182 262 180" fill="none" stroke="#7CF0C3" stroke-width="4" stroke-linecap="round"/>
-<g class="ch-live"><circle class="ch-ring" cx="262" cy="180" r="8" fill="none" stroke="#7CF0C3" stroke-width="2.5"/>
-<g transform="translate(24,20)"><rect width="132" height="30" rx="9" fill="#0E3F63" stroke="#7CF0C3" stroke-width="2"/><rect class="ch-fill" x="5" y="5" width="122" height="20" rx="5" fill="url(#ssBat)"/><text x="66" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">⚡ Charging</text></g></g>
-</svg>
-<div class="ss-sc-body"><span class="ss-sc-tag">CHARGE</span><h3>Plug in at a neighbour’s charger.</h3><p>Find a private EV point nearby and top up while you’re off.</p></div>
-</article>
-<article class="ss-sc reveal d2">
-<svg class="sc-svg" viewBox="0 0 400 240" role="img" aria-label="Animation: an EV drives a mountain road and passes a charging stop">
-<rect width="400" height="240" fill="url(#ssBgN)"/>
-<circle cx="320" cy="52" r="20" fill="#E8F7EE" opacity=".9"/>
-<g class="tr-m1" fill="#1D5A74"><path d="M0 190 40 130 80 165 130 95 180 160 230 120 290175 340 135 400 190Z"/><path transform="translate(400)" d="M0 190 40 130 80 165 130 95 180 160 230 120 290 175 340 135 400 190Z"/></g>
-<g class="tr-m2" fill="#17503A"><path d="M0 190 60 150 110 178 170 140 240 182 310 148 360 176 400 190Z"/><path transform="translate(400)" d="M0 190 60 150 110 178 170 140 240 182310 148 360 176 400 190Z"/></g>
-<rect y="190" width="400" height="50" fill="#1B2A3A"/>
-<line class="tr-dash" x1="0" y1="218" x2="400" y2="218" stroke="#fff" stroke-width="3" stroke-dasharray="22 18"/>
-<g class="tr-stop"><rect x="426" y="140" width="4" height="52" fill="#CFE8DA"/><circle cx="428" cy="128" r="17" fill="#22C08A" stroke="#fff" stroke-width="3"/><path d="M430 118 422 130h6l-2 10 9-13h-6z" fill="#fff"/></g>
-<g transform="translate(140,160)"><g class="tr-car"><use href="#ssCar" width="120" height="52"/></g></g>
-<g><rect x="14" y="16" width="214" height="30" rx="15" fill="#fff"/><text x="121" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0E3F63" font-family="Manrope,sans-serif">Delhi → Manali · 3 charge stops</text></g>
-</svg>
-<div class="ss-sc-body"><span class="ss-sc-tag">GO FURTHER</span><h3>A charging plan for the whole road.</h3><p>Plan the route and get suggested stops before you leave.</p></div>
-</article>
-</div>
-</div>
-</section>
 
-<!-- MARKETPLACE -->
-<section class="section sec-light" id="marketplace">
-<div class="container">
-<div class="sec-head reveal">
-<span class="eyebrow"><span class="dot"></span> Live Marketplace</span>
-<h2 class="h-sec">Find Your Space.<br>Right Around the Corner.</h2>
-<p class="h-sub">Browse verified parking spots and private EV chargers listed by residents nearyou — real availability, transparent pricing, zero circling around the block.</p>
-</div>
-<div class="mk-toolbar reveal d1">
-<span class="mk-count" id="mkCount"></span>
-<div class="view-toggle" role="tablist" aria-label="View mode">
-<button id="viewGrid" role="tab" aria-selected="false">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-Grid</button>
-<button class="on" id="viewMap" role="tab" aria-selected="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg>
-Map &amp; List</button>
-</div>
-</div>
-<form class="filters reveal d1" id="mkFilters" novalidate>
-<div class="f-search">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-<input class="input" id="mkQ" type="text" placeholder="Search listing, society, area…" autocomplete="off" aria-label="Search listings">
-</div>
-<div class="segmented" id="mkCat" role="tablist" aria-label="Category">
-<button type="button" class="on" data-val="all">All</button>
-<button type="button" data-val="parking">Parking</button>
-<button type="button" data-val="ev">EV Charging</button>
-</div>
-<select class="select" id="mkLoc" aria-label="Location filter">
-<option value="all">All localities</option>
-<option>Dwarka, New Delhi</option>
-<option>Rohini, New Delhi</option>
-<option>Sector 62, Noida</option>
-<option>Indirapuram, Ghaziabad</option>
-<option>Gurugram</option>
-</select>
-<select class="select" id="mkPrice" aria-label="Price filter">
-<option value="all">Any price</option>
-<option value="u50">Under ₹50/hr (or ₹15/kWh)</option>
-<option value="50-100">₹50 – ₹100/hr</option>
-<option value="100+">₹100+/hr</option>
-</select>
-<select class="select" id="mkAvail" aria-label="Availability filter">
-<option value="any">Availability: any</option>
-<option value="now">Available now</option>
-<option value="weekend">Weekend access</option>
-<option value="24x7">24 × 7 access</option>
-</select>
-<select class="select" id="mkSort" aria-label="Sort listings">
-<option value="reco">Sort: Recommended</option>
-<option value="price_asc">Price: low → high</option>
-<option value="price_desc">Price: high → low</option>
-<option value="dist">Distance: nearest</option>
-<option value="rating">Highest rated</option>
-</select>
-</form>
-<div class="filters-more reveal d2">
-<div class="chips-row" id="quickChips">
-<span class="chip" data-cat="parking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3"y="4" width="18" height="16" rx="2"/><path d="M9 16v-5.5a2.5 2.5 0 0 1 5 0V16"/></svg> Parking near metro</span>
-<span class="chip" data-cat="ev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg> Fast chargers</span>
-<span class="chip" data-loc="Dwarka, New Delhi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Dwarka</span>
-<span class="chip" data-loc="Gurugram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Gurugram</span>
-</div>
-<button class="btn-link" id="mkReset" type="button">Reset filters
-<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-</button>
-</div>
-<div id="mkContent"></div>
-</div>
-</section>
-<!-- HOST -->
+  <!-- HERO -->
+  <section class="hero" id="top" aria-label="SpaceShare introduction">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid-lines"></div>
+      <div class="glow-a"></div>
+      <div class="glow-b"></div>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="badge badge-lime badge-note reveal">🚀 Now onboarding hosts across Delhi NCR</span>
+        <h1 class="h-display reveal d1">Your Empty
+          <span class="hl">Space<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 40 4, 90 3, 197 8"/></svg></span><br>
+          Is Someone&rsquo;s Next Destination.</h1>
+        <p class="hero-sub reveal d2">Find a safe parking spot, plug in your EV, and keep every journey moving — all in one connected marketplace.</p>
+        <div class="ss-hero-offerings reveal d2" aria-label="SpaceShare services">
+          <div class="ss-offering ss-offering-parking"><span class="ss-offering-icon">▣</span><span><b>Book a parking space</b><small>Secure spots near you</small></span></div>
+          <div class="ss-offering ss-offering-charge"><span class="ss-offering-icon">ϟ</span><span><b>Charge while parked</b><small>Private EV chargers</small></span></div>
+        </div>
+        <div class="hero-ctas reveal d3">
+          <button class="btn btn-lime btn-lg" data-scroll="marketplace">Explore Spaces
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+          <button class="btn btn-ghost-dark btn-lg rent-space-cta" data-scroll="host">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9 19.5v-5h6v5"/><path d="M8 9h8"/></svg>
+            Rent Your Space
+          </button>
+        </div>
+        <div class="hero-trust reveal d4">
+          <div class="avatars" aria-hidden="true">
+            <span class="avatar">AK</span><span class="avatar">SM</span><span class="avatar">RP</span><span class="avatar more">+</span>
+          </div>
+          <span><b>4.9★</b> average listing rating · <b>12,400+</b> residents across Delhi NCR</span>
+        </div>
+        <span class="sample-note reveal d4" style="color:rgba(255,255,255,.5)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+          Prototype preview — listings, ratings and figures are illustrative sample data.
+        </span>
+      </div>
+
+      <div class="ss-hero-playground" aria-label="Interactive EV charging scene">
+        <div class="ss-road-top"><span>SPACESHARE / LIVE MOBILITY</span><span class="ss-live-dot">LIVE</span></div>
+        <div class="ss-road-scene" id="ssHeroRoad">
+          <div class="ss-road-sky"></div><div class="ss-road-horizon"></div>
+          <div class="ss-road-lane lane-one"></div><div class="ss-road-lane lane-two"></div>
+          <div class="ss-road-track"></div><div class="ss-road-dashes"></div>
+          <div class="ss-parking-bay" aria-hidden="true"><span class="ss-parking-bay-label">AVAILABLE PARKING · BAY 02</span><span class="ss-parking-p-mark">P</span><span class="ss-parking-wheel-stop"></span></div>
+          <div class="ss-safe-spot-toast" id="ssSafeSpotToast" role="status" aria-live="polite"><span class="ss-safe-spot-check">✓</span><span><b>You reached a safe parking spot!</b><small>Bay 02 · Parking secured</small></span></div>
+          <div class="ss-hero-charger" id="ssHeroCharger"><span class="ss-hero-charger-screen">⚡</span><span class="ss-hero-charger-led"></span><span class="ss-hero-charger-cable"></span></div>
+          <svg class="ss-hero-tether" id="ssHeroTether" viewBox="0 0 700 360" preserveAspectRatio="none" aria-hidden="true"><path id="ssHeroTetherPath" d="M105 175 C190 120 205 120 260 175"/></svg>
+          <div class="ss-hero-car" id="ssHeroCar" role="slider" tabindex="0" aria-label="Drag the electric car along the road to see the battery level change" aria-valuemin="12" aria-valuemax="87" aria-valuenow="87">
+            <svg viewBox="0 0 430 210" role="img" aria-label="Illustration of an electric car">
+              <ellipse cx="218" cy="181" rx="174" ry="17" fill="#071A12" opacity=".36"/>
+              <path class="ss-car-body" d="M43 137 64 91q10-22 37-27l57-13q20-5 43-5h75q25 0 43 17l38 39 29 10q17 6 20 24l4 24q1 13-13 13H40q-13 0-10-14l5-13q2-7 8-9Z" fill="#DCE8D1" stroke="#163D2B" stroke-width="7" stroke-linejoin="round"/>
+              <path d="m105 91 15-22q5-8 17-10l63-10h66q13 0 23 10l31 32Z" fill="#477E70" stroke="#163D2B" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M210 53v39M92 103h244" stroke="#B8D2C2" stroke-width="4"/>
+              <path d="M35 139h28m296 0h31" stroke="#F7F0D9" stroke-width="9" stroke-linecap="round"/>
+              <rect x="38" y="119" width="19" height="12" rx="5" fill="#F4C76A"/><rect x="365" y="119" width="22" height="12" rx="5" fill="#B7F4D1"/>
+              <circle cx="112" cy="158" r="34" fill="#14251C" stroke="#DCE8D1" stroke-width="9"/><circle cx="112" cy="158" r="12" fill="#8DA99A"/><circle cx="323" cy="158" r="34" fill="#14251C" stroke="#DCE8D1" stroke-width="9"/><circle cx="323" cy="158" r="12" fill="#8DA99A"/>
+              <rect x="342" y="99" width="23" height="21" rx="8" fill="#4F9D9A" stroke="#DCE8D1" stroke-width="4"/><path d="m354 102-6 9h6l-2 7 9-11h-6l2-5" fill="#F5F0E6"/>
+            </svg>
+            <span class="ss-car-drag-label">DRAG TO DRIVE <b>↔</b></span>
+          </div>
+          <div class="ss-road-sign"><span>01</span><b>YOUR NEXT<br/>STOP, REIMAGINED.</b></div>
+          <div class="ss-road-bottom"><span>DWARKA · DELHI NCR</span><span>ZERO EMISSIONS AHEAD ↗</span></div>
+        </div>
+        <div class="ss-hero-play-hint"><span class="ss-hint-dot"></span> Grab the car and pull it along the road</div>
+      </div>
+      <aside class="ss-hero-status" aria-live="polite">
+        <div class="ss-status-top"><span>EV / BATTERY</span><span class="ss-status-live">● LIVE</span></div>
+        <div class="ss-status-number"><strong id="ssHeroCharge">87</strong><span>%</span></div>
+        <div class="ss-status-bar"><i id="ssHeroChargeBar"></i></div>
+        <div class="ss-status-caption"><span id="ssHeroChargeState">CONNECTED · CHARGING</span><b id="ssHeroChargeKw">7.4 kW</b></div>
+        <div class="ss-status-divider"></div>
+        <div class="ss-status-bottom"><span>RANGE ESTIMATE</span><strong id="ssHeroRange">348 km</strong></div>
+        <p id="ssHeroStatusNote">Your space is ready. Your journey starts here.</p>
+      </aside>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-photo">
+          <img id="heroImg" alt="Modern residential parking facility" loading="eager">
+          <div class="ss-ev-arrival" aria-hidden="true">
+            <div class="ss-ev-charger"><span class="ss-charger-light"></span><svg viewBox="0 0 32 42" fill="none"><rect x="5" y="2" width="19" height="34" rx="5" fill="#F5F0E6"/><rect x="9" y="7" width="11" height="13" rx="2" fill="#1F3D2B"/><path d="M14.5 9.5 12 14h3l-1 3.5 4-5h-3l1-3Z" fill="#78D7B5"/><path d="M24 10h3v12a4 4 0 0 1-4 4" stroke="#F5F0E6" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+            <svg class="ss-ev-car" viewBox="0 0 180 82" fill="none"><ellipse cx="91" cy="70" rx="75" ry="8" fill="#071A12" opacity=".35"/><path d="M22 53 30 34c3-8 10-13 19-14l18-3h42l22 7c7 2 12 7 15 14l7 15 4 5v11H15V57l7-4Z" fill="#F5F0E6" stroke="#1F3D2B" stroke-width="3"/><path d="m53 22-11 15h87l-16-15H53Z" fill="#6B9B8B" stroke="#1F3D2B" stroke-width="2.5"/><path d="M20 50h137" stroke="#1F3D2B" stroke-width="2"/><rect x="10" y="48" width="12" height="8" rx="3" fill="#F5C96A"/><rect x="151" y="48" width="12" height="8" rx="3" fill="#D9F7E8"/><circle cx="47" cy="65" r="12" fill="#14251C" stroke="#F5F0E6" stroke-width="4"/><circle cx="133" cy="65" r="12" fill="#14251C" stroke="#F5F0E6" stroke-width="4"/><circle cx="47" cy="65" r="4" fill="#9EB5A6"/><circle cx="133" cy="65" r="4" fill="#9EB5A6"/></svg>
+            <svg class="ss-charge-cable" viewBox="0 0 120 80" fill="none"><path d="M112 5 C108 35 103 50 78 48 C61 47 65 31 48 32" stroke="#F5F0E6" stroke-width="4" stroke-linecap="round"/><path d="M48 32v12" stroke="#78D7B5" stroke-width="4" stroke-linecap="round"/></svg>
+            <span class="ss-charge-pulse">CHARGING · 7.4 kW</span>
+          </div>
+          <div class="hv-caption">
+            <span class="loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Palm Greens Society · Dwarka, New Delhi
+            </span>
+            <span class="live"><span class="pulse-dot"></span> LIVE</span>
+          </div>
+        </div>
+        <div class="hv-accent"><b>₹5,000+</b><span>Monthly potential</span></div>
+
+        <div class="float-card fc-1">
+          <div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16v-5.5a2.5 2.5 0 0 1 5 0V16"/><path d="M7 4V2m10 2V2"/></svg></div>
+          <div><b>Parking available nearby</b><span>2 min walk · Dwarka Sec 6</span></div>
+        </div>
+        <div class="float-card fc-2">
+          <div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div>
+          <div><b>EV Charger available</b><span>7.4 kW · Type 2 · ₹12/kWh</span></div>
+        </div>
+        <div class="float-card fc-3">
+          <div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div>
+          <div><b>Earn ₹5,000+/month</b><span>From your idle space</span></div>
+        </div>
+        <div class="float-card fc-4">
+          <div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3 8 3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div><b>Trusted neighbourhood listings</b><span>Verified hosts &amp; guests</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELENE-INSPIRED JOURNEY: scroll-drawn route -->
+  <section class="ss-trajectory" id="journey" aria-labelledby="ssJourneyTitle">
+    <div class="ss-trajectory-stage">
+      <div class="ss-trajectory-head">
+        <span class="ss-kicker">THE SPACESHARE JOURNEY · 01—04</span>
+        <h2 id="ssJourneyTitle">A better arrival,<br><em>from the first turn.</em></h2>
+        <p>From finding a space to getting back on the road — every step connects.</p>
+      </div>
+      <div class="ss-route-wrap" aria-hidden="true">
+        <svg class="ss-route-svg" viewBox="0 0 1000 220" preserveAspectRatio="none">
+          <path class="ss-route-base" d="M36 150 C160 10 260 10 365 118 S570 220 670 112 S850 8 964 88" />
+          <path class="ss-route-progress" d="M36 150 C160 10 260 10 365 118 S570 220 670 112 S850 8 964 88" />
+        </svg>
+        <span class="ss-route-dot dot-a"></span><span class="ss-route-dot dot-b"></span><span class="ss-route-dot dot-c"></span><span class="ss-route-dot dot-d"></span>
+      </div>
+      <div class="ss-journey-steps">
+        <article class="ss-journey-step" data-journey-step="0"><span>01 / DISCOVER</span><h3>Find your space.</h3><p>Browse neighbourhood parking and private EV chargers.</p></article>
+        <article class="ss-journey-step" data-journey-step="1"><span>02 / RESERVE</span><h3>Book with clarity.</h3><p>Compare location, access, pricing and listing details.</p></article>
+        <article class="ss-journey-step" data-journey-step="2"><span>03 / ARRIVE</span><h3>Park. Plug in.</h3><p>Arrive with a plan instead of circling the block.</p></article>
+        <article class="ss-journey-step" data-journey-step="3"><span>04 / SHARE</span><h3>Make space useful.</h3><p>Hosts turn an idle parking bay or charger into an asset.</p></article>
+      </div>
+      <div class="ss-journey-foot"><span>SCROLL TO TRACE THE JOURNEY</span><span class="ss-journey-progress">ROUTE <b>00%</b></span></div>
+    </div>
+  </section>
+
+  <!-- SEARCH PANEL -->
+  <section class="search-panel" aria-hidden="true" hidden></section>
+
+  <!-- FIVE IMMERSIVE SPACESHARE EXPERIENCES -->
+  <section class="ss-showcase" aria-label="Explore five SpaceShare experiences">
+    <div class="ss-showcase-heading">
+      <span class="ss-showcase-eyebrow"><span></span> ONE CONNECTED MARKETPLACE</span>
+      <h2>Make space for <em>what’s next.</em></h2>
+      <p>Five simple ways to park, charge, share and keep moving.</p>
+      <span class="ss-showcase-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg> Hover over a card to explore</span>
+    </div>
+    <div class="ss-showcase-list">
+
+      <article class="ss-showcase-row" data-showcase="01">
+        <div class="ss-showcase-copy">
+          <span class="ss-showcase-number">SPACE SHARE <i>01 / 05</i></span>
+          <h3>Rent Your Space</h3>
+          <p class="ss-showcase-lead">Your unused parking spot can become someone’s favourite arrival point.</p>
+          <p class="ss-showcase-desc">Share a parking bay in your building or neighbourhood, set your availability and let nearby drivers book it.</p>
+          <a class="ss-showcase-cta" href="#host" data-scroll="host">List your space <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="ss-showcase-visual">
+          <img src="assets/images/showcase-1.webp" alt="Rent Your Space — SpaceShare electric mobility experience" loading="lazy">
+          <span class="ss-visual-orb" aria-hidden="true"></span>
+          <span class="ss-visual-caption">A PLACE TO PARK</span>
+        </div>
+      </article>
+
+      <article class="ss-showcase-row ss-feature-reverse" data-showcase="02">
+        <div class="ss-showcase-copy">
+          <span class="ss-showcase-number">SPACE SHARE <i>02 / 05</i></span>
+          <h3>Explore Parking</h3>
+          <p class="ss-showcase-lead">A good parking spot makes the whole day feel easier.</p>
+          <p class="ss-showcase-desc">Discover bookable spaces close to home, work or the places you’re heading to.</p>
+          <a class="ss-showcase-cta" href="#marketplace" data-scroll="marketplace">Explore parking <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="ss-showcase-visual">
+          <img src="assets/images/showcase-2.webp" alt="Explore Parking — SpaceShare electric mobility experience" loading="lazy">
+          <span class="ss-visual-orb" aria-hidden="true"></span>
+          <span class="ss-visual-caption">SPACE THAT WORKS</span>
+        </div>
+      </article>
+
+      <article class="ss-showcase-row" data-showcase="03">
+        <div class="ss-showcase-copy">
+          <span class="ss-showcase-number">SPACE SHARE <i>03 / 05</i></span>
+          <h3>Rent Your EV Charger</h3>
+          <p class="ss-showcase-lead">Make your home charger useful even when you’re not using it.</p>
+          <p class="ss-showcase-desc">Share your compatible EV charging point, choose when it’s available and welcome drivers nearby.</p>
+          <a class="ss-showcase-cta" href="#host" data-scroll="host">List your charger <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="ss-showcase-visual">
+          <img src="assets/images/showcase-3.webp" alt="Rent Your EV Charger — SpaceShare electric mobility experience" loading="lazy">
+          <span class="ss-visual-orb" aria-hidden="true"></span>
+          <span class="ss-visual-caption">CHARGE & SHARE</span>
+        </div>
+      </article>
+
+      <article class="ss-showcase-row ss-feature-reverse" data-showcase="04">
+        <div class="ss-showcase-copy">
+          <span class="ss-showcase-number">SPACE SHARE <i>04 / 05</i></span>
+          <h3>Explore EV Charging</h3>
+          <p class="ss-showcase-lead">Find a charge when you need one — without the guesswork.</p>
+          <p class="ss-showcase-desc">Browse charging locations and compare the details that matter before you plug in.</p>
+          <a class="ss-showcase-cta" href="#marketplace" data-scroll="marketplace">Find a charger <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="ss-showcase-visual">
+          <img src="assets/images/showcase-4.webp" alt="Explore EV Charging — SpaceShare electric mobility experience" loading="lazy">
+          <span class="ss-visual-orb" aria-hidden="true"></span>
+          <span class="ss-visual-caption">CHARGING, CONNECTED</span>
+        </div>
+      </article>
+
+      <article class="ss-showcase-row" data-showcase="05">
+        <div class="ss-showcase-copy">
+          <span class="ss-showcase-number">SPACE SHARE <i>05 / 05</i></span>
+          <h3>Trip Planner</h3>
+          <p class="ss-showcase-lead">The open road, with a charging plan already in place.</p>
+          <p class="ss-showcase-desc">Map out your EV journey with estimated energy needs and suggested charging stops along the way.</p>
+          <a class="ss-showcase-cta" href="#trip-planner" data-scroll="trip-planner">Plan a trip <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="ss-showcase-visual">
+          <img src="assets/images/showcase-5.webp" alt="Trip Planner — SpaceShare electric mobility experience" loading="lazy">
+          <span class="ss-visual-orb" aria-hidden="true"></span>
+          <span class="ss-visual-caption">GO FURTHER</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SPACESHARE IN MOTION -->
+  <section class="section ss-motion" id="motion" aria-label="SpaceShare in motion">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="ssCg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BB6FF"/><stop offset="1" stop-color="#1B6FD1"/></linearGradient>
+      <linearGradient id="ssBgN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3F63"/><stop offset="1" stop-color="#1F5A45"/></linearGradient>
+      <linearGradient id="ssBat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1B6FD1"/><stop offset="1" stop-color="#22E08A"/></linearGradient>
+      <symbol id="ssCar" viewBox="0 0 120 52"><path d="M4 38v-9c0-3 2-5 5-6l17-4 13-12c2-2 5-3 8-3h24c4 0 7 1 9 4l11 11 16 4c4 1 6 4 6 8v7c0 2-2 4-4 4H8c-2 0-4-2-4-4Z" fill="url(#ssCg)"/><path d="M43 21l9-9c1-1 3-2 5-2h17c2 0 4 1 5 2l9 9Z" fill="#D9F3FF"/><rect x="107" y="28" width="9" height="4" rx="2" fill="#FFF3B0"/><rect x="4" y="29" width="5" height="4" rx="2" fill="#FF5A5A"/><circle cx="30" cy="40" r="9" fill="#0E3F63" stroke="#fff" stroke-width="3"/><circle cx="92" cy="40" r="9" fill="#0E3F63" stroke="#fff" stroke-width="3"/></symbol>
+    </defs></svg>
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow"><span class="dot"></span> SpaceShare in motion</span>
+        <h2 class="h-sec">Park. Charge. <span class="trip-highlight">Go further.</span></h2>
+        <p class="h-sub">Three moments that make up every SpaceShare journey.</p>
+      </div>
+      <div class="ss-motion-grid">
+
+        <article class="ss-sc reveal">
+          <svg class="sc-svg" viewBox="0 0 400 240" role="img" aria-label="Animation: a car pulls into a booked parking bay">
+            <rect width="400" height="240" fill="url(#ssBgN)"/>
+            <g fill="#1B4A66" opacity=".75"><rect x="26" y="74" width="48" height="118"/><rect x="82" y="40" width="60" height="152"/><rect x="150" y="92" width="42" height="100"/></g>
+            <g fill="#7CF0C3" opacity=".45"><rect x="96" y="56" width="10" height="10"/><rect x="116" y="56" width="10" height="10"/><rect x="96" y="80" width="10" height="10"/><rect x="116" y="80" width="10" height="10"/></g>
+            <rect y="190" width="400" height="50" fill="#142B20"/>
+            <rect class="pk-bay" x="236" y="198" width="124" height="34" rx="4" fill="none" stroke="#7CF0C3" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <rect x="372" y="128" width="4" height="66" fill="#CFE8DA"/><rect x="356" y="94" width="36" height="36" rx="8" fill="#22C08A"/><text x="374" y="121" text-anchor="middle" font-size="24" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">P</text>
+            <g transform="translate(0,150)"><g class="pk-car"><use href="#ssCar" width="120" height="52"/></g></g>
+            <g class="pk-chip"><rect x="96" y="16" width="208" height="34" rx="17" fill="#fff"/><text x="200" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#0E3F63" font-family="Manrope,sans-serif">✓ Spot booked · ₹50/hr</text></g>
+          </svg>
+          <div class="ss-sc-body"><span class="ss-sc-tag">PARK</span><h3>Pull in. It’s already yours.</h3><p>Reserve a verified space near your destination before you arrive.</p></div>
+        </article>
+
+        <article class="ss-sc reveal d1">
+          <svg class="sc-svg" viewBox="0 0 400 240" role="img" aria-label="Animation: an EV plugs in and charges">
+            <rect width="400" height="240" fill="url(#ssBgN)"/>
+            <rect y="70" width="400" height="120" fill="#17405A" opacity=".55"/>
+            <rect y="190" width="400" height="50" fill="#142B20"/>
+            <g transform="translate(318,112)"><rect width="34" height="82" rx="8" fill="#fff"/><rect x="5" y="8" width="24" height="28" rx="4" fill="#1B6FD1"/><path class="ch-bolt" d="M19 12 11 24h6l-2 10 9-14h-6z" fill="#7CF0C3"/><circle cx="17" cy="48" r="3" fill="#22C08A"/><rect x="-4" y="78" width="42" height="6" rx="3" fill="#CFE8DA"/></g>
+            <g transform="translate(0,150)"><g class="ch-car"><use href="#ssCar" width="120" height="52"/></g></g>
+            <path class="ch-cable" d="M322 168 C300 168 294 182 262 180" fill="none" stroke="#7CF0C3" stroke-width="4" stroke-linecap="round"/>
+            <g class="ch-live"><circle class="ch-ring" cx="262" cy="180" r="8" fill="none" stroke="#7CF0C3" stroke-width="2.5"/>
+              <g transform="translate(24,20)"><rect width="132" height="30" rx="9" fill="#0E3F63" stroke="#7CF0C3" stroke-width="2"/><rect class="ch-fill" x="5" y="5" width="122" height="20" rx="5" fill="url(#ssBat)"/><text x="66" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">⚡ Charging</text></g></g>
+          </svg>
+          <div class="ss-sc-body"><span class="ss-sc-tag">CHARGE</span><h3>Plug in at a neighbour’s charger.</h3><p>Find a private EV point nearby and top up while you’re off.</p></div>
+        </article>
+
+        <article class="ss-sc reveal d2">
+          <svg class="sc-svg" viewBox="0 0 400 240" role="img" aria-label="Animation: an EV drives a mountain road and passes a charging stop">
+            <rect width="400" height="240" fill="url(#ssBgN)"/>
+            <circle cx="320" cy="52" r="20" fill="#E8F7EE" opacity=".9"/>
+            <g class="tr-m1" fill="#1D5A74"><path d="M0 190 40 130 80 165 130 95 180 160 230 120 290 175 340 135 400 190Z"/><path transform="translate(400)" d="M0 190 40 130 80 165 130 95 180 160 230 120 290 175 340 135 400 190Z"/></g>
+            <g class="tr-m2" fill="#17503A"><path d="M0 190 60 150 110 178 170 140 240 182 310 148 360 176 400 190Z"/><path transform="translate(400)" d="M0 190 60 150 110 178 170 140 240 182 310 148 360 176 400 190Z"/></g>
+            <rect y="190" width="400" height="50" fill="#1B2A3A"/>
+            <line class="tr-dash" x1="0" y1="218" x2="400" y2="218" stroke="#fff" stroke-width="3" stroke-dasharray="22 18"/>
+            <g class="tr-stop"><rect x="426" y="140" width="4" height="52" fill="#CFE8DA"/><circle cx="428" cy="128" r="17" fill="#22C08A" stroke="#fff" stroke-width="3"/><path d="M430 118 422 130h6l-2 10 9-13h-6z" fill="#fff"/></g>
+            <g transform="translate(140,160)"><g class="tr-car"><use href="#ssCar" width="120" height="52"/></g></g>
+            <g><rect x="14" y="16" width="214" height="30" rx="15" fill="#fff"/><text x="121" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0E3F63" font-family="Manrope,sans-serif">Delhi → Manali · 3 charge stops</text></g>
+          </svg>
+          <div class="ss-sc-body"><span class="ss-sc-tag">GO FURTHER</span><h3>A charging plan for the whole road.</h3><p>Plan the route and get suggested stops before you leave.</p></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- INTERACTIVE EV PARK + CHARGE MINI GAME -->
+  <section class="ss-charge-game" id="charge-game" aria-labelledby="ssGameTitle">
+    <div class="ss-game-wrap">
+      <div class="ss-game-head">
+        <span class="ss-game-kicker">A LITTLE HANDS-ON EXPERIENCE</span>
+        <h2 id="ssGameTitle">Park it. Plug in.<br><em>Power up.</em></h2>
+        <p>Try the SpaceShare experience yourself. Park the EV, connect the charger and start your charge.</p>
+      </div>
+      <div class="ss-game-shell">
+        <div class="ss-game-top"><span class="ss-game-instruction" id="ssGameInstruction">Step 1 · Drag the car into the highlighted parking bay.</span><span class="ss-game-step" id="ssGameStep">01 / PARK</span></div>
+        <div class="ss-game-scene" id="ssGameScene" aria-label="Interactive EV parking and charging game">
+          <div class="ss-game-wall"></div>
+          <span class="ss-game-label ss-game-label-bay">DESIGNATED PARKING</span>
+          <span class="ss-game-label ss-game-label-charger">EV CHARGER</span>
+          <div class="ss-game-bay" id="ssGameBay"></div>
+          <div class="ss-game-charger" id="ssGameCharger"><span class="ss-game-screen">ϟ</span><i class="ss-game-led" id="ssGameLed"></i></div>
+          <svg class="ss-game-cable" id="ssGameCable" aria-hidden="true"><path id="ssGameCablePath" d=""/></svg>
+          <div class="ss-game-port" id="ssGamePort" aria-label="Car charging port"></div>
+          <div class="ss-game-plug" id="ssGamePlug" role="button" tabindex="0" aria-label="Drag charger plug to car port">ϟ</div>
+          <svg class="ss-game-car" id="ssGameCar" viewBox="0 0 180 82" role="img" aria-label="Electric car to drag into parking bay">
+            <ellipse cx="91" cy="70" rx="75" ry="8" fill="#071A12" opacity=".28"/><path d="M22 53 30 34c3-8 10-13 19-14l18-3h42l22 7c7 2 12 7 15 14l7 15 4 5v11H15V57l7-4Z" fill="#F5F0E6" stroke="#1F3D2B" stroke-width="3"/><path d="m53 22-11 15h87l-16-15H53Z" fill="#78A99A" stroke="#1F3D2B" stroke-width="2.5"/><path d="M20 50h137" stroke="#1F3D2B" stroke-width="2"/><rect x="10" y="48" width="12" height="8" rx="3" fill="#F5C96A"/><rect x="151" y="48" width="12" height="8" rx="3" fill="#D9F7E8"/><circle cx="47" cy="65" r="12" fill="#14251C" stroke="#F5F0E6" stroke-width="4"/><circle cx="133" cy="65" r="12" fill="#14251C" stroke="#F5F0E6" stroke-width="4"/><circle cx="47" cy="65" r="4" fill="#9EB5A6"/><circle cx="133" cy="65" r="4" fill="#9EB5A6"/><circle cx="145" cy="43" r="4" fill="#4F9D9A" stroke="#F5F0E6" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="ss-game-success" id="ssGameSuccess" role="status" aria-live="polite"><div class="ss-game-success-icon">✓</div><div><strong>Charging started successfully!</strong><span>Your EV is connected and charging. You're ready to go.</span></div><div class="ss-game-battery" aria-label="Battery charging"><i></i></div></div>
+        <div class="ss-game-actions"><span class="ss-game-mobile-hint">Works with mouse or touch · Drag the car, then drag the plug.</span><button class="ss-game-reset" id="ssGameReset" type="button">↻ Restart game</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETPLACE -->
+  <section class="section sec-light" id="marketplace">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="dot"></span> Live Marketplace</span>
+        <h2 class="h-sec">Find Your Space.<br>Right Around the Corner.</h2>
+        <p class="h-sub">Browse verified parking spots and private EV chargers listed by residents near you — real availability, transparent pricing, zero circling around the block.</p>
+      </div>
+
+      <div class="mk-toolbar reveal d1">
+        <span class="mk-count" id="mkCount"></span>
+        <div class="view-toggle" role="tablist" aria-label="View mode">
+          <button id="viewGrid" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Grid</button>
+          <button class="on" id="viewMap" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg>
+            Map &amp; List</button>
+        </div>
+      </div>
+
+      <form class="filters reveal d1" id="mkFilters" novalidate>
+        <div class="f-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input class="input" id="mkQ" type="text" placeholder="Search listing, society, area…" autocomplete="off" aria-label="Search listings">
+        </div>
+        <div class="segmented" id="mkCat" role="tablist" aria-label="Category">
+          <button type="button" class="on" data-val="all">All</button>
+          <button type="button" data-val="parking">Parking</button>
+          <button type="button" data-val="ev">EV Charging</button>
+        </div>
+        <select class="select" id="mkLoc" aria-label="Location filter">
+          <option value="all">All localities</option>
+          <option>Dwarka, New Delhi</option>
+          <option>Rohini, New Delhi</option>
+          <option>Sector 62, Noida</option>
+          <option>Indirapuram, Ghaziabad</option>
+          <option>Gurugram</option>
+        </select>
+        <select class="select" id="mkPrice" aria-label="Price filter">
+          <option value="all">Any price</option>
+          <option value="u50">Under ₹50/hr (or ₹15/kWh)</option>
+          <option value="50-100">₹50 – ₹100/hr</option>
+          <option value="100+">₹100+/hr</option>
+        </select>
+        <select class="select" id="mkAvail" aria-label="Availability filter">
+          <option value="any">Availability: any</option>
+          <option value="now">Available now</option>
+          <option value="weekend">Weekend access</option>
+          <option value="24x7">24 × 7 access</option>
+        </select>
+        <select class="select" id="mkSort" aria-label="Sort listings">
+          <option value="reco">Sort: Recommended</option>
+          <option value="price_asc">Price: low → high</option>
+          <option value="price_desc">Price: high → low</option>
+          <option value="dist">Distance: nearest</option>
+          <option value="rating">Highest rated</option>
+        </select>
+      </form>
+      <div class="filters-more reveal d2">
+        <div class="chips-row" id="quickChips">
+          <span class="chip" data-cat="parking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16v-5.5a2.5 2.5 0 0 1 5 0V16"/></svg> Parking near metro</span>
+          <span class="chip" data-cat="ev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg> Fast chargers</span>
+          <span class="chip" data-loc="Dwarka, New Delhi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Dwarka</span>
+          <span class="chip" data-loc="Gurugram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Gurugram</span>
+        </div>
+        <button class="btn-link" id="mkReset" type="button">Reset filters
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+
+      <div id="mkContent"></div>
+    </div>
+  </section>
+
+  <!-- HOST -->
+  
 <!-- ============ AI-ASSISTED EV TRIP PLANNER ============ -->
 <section class="section sec-light trip-planner-section" id="trip-planner">
-<div class="container">
-<div class="sec-head center reveal">
-<span class="eyebrow"><span class="dot"></span> Plan the journey, not just the charge</span>
-<h2 class="h-sec">Every stop, <span class="trip-highlight">thought through.</span></h2>
-<p class="h-sub">Enter your EV and destination to estimate energy needs and map out smarter charging breaks. Built for journeys like Delhi to Manali.</p>
-</div>
-<div class="trip-shell reveal">
-<div class="trip-intro trip-map-wrap">
-<div class="ss-map" id="ssTripMap" role="application" aria-label="Trip route map"></div>
-<div class="ss-map-badge"><span class="badge badge-glass">SPACE SHARE · LIVE ROUTE</span></div>
-<div class="ss-map-empty" id="ssMapEmpty"><b>Your route appears here</b><span>Choose astart and a destination, then hit &ldquo;Show route&rdquo;.</span></div>
-<div class="ss-map-info" id="ssMapInfo" hidden>
-<div><b id="ssMiDist">--</b><span>distance</span></div>
-<div><b id="ssMiTime">--</b><span>drive time</span></div>
-<div><b id="ssMiStops">--</b><span>charge stops</span></div>
-</div>
-</div>
-<div class="trip-form-panel">
-<div class="trip-form-head"><div><span class="eyebrow">01 / YOUR JOURNEY</span><h3>Build your trip</h3></div><span class="trip-step">ESTIMATE</span></div>
-<form id="tripPlannerForm" class="trip-form">
-<div class="field"><label for="tripVehicle">Your EV model</label>
-<select class="select" id="tripVehicle" required>
-<option value="40">Tata Nexon EV (40.5 kWh)</option>
-<option value="45">Tata Curvv EV (45 kWh)</option>
-<option value="60">MG ZS EV (50.3 kWh)</option>
-<option value="72">Hyundai Kona Electric (39.2 kWh)</option>
-<option value="50">Other EV / custom estimate (50 kWh)</option>
-</select>
-</div>
-<div class="trip-fields">
-<div class="field"><label for="tripBattery">Current battery (%)</label><input class="input" id="tripBattery" type="number" min="5" max="100" value="90" required></div>
-<div class="field"><label for="tripEfficiency">Efficiency (km/kWh)</label><input class="input"id="tripEfficiency" type="number" min="2" max="12" step=".1" value="6" required></div>
-</div>
-<div class="trip-fields route-fields">
-<div class="field"><label for="tripFrom">Start point</label><input class="input" id="tripFrom" list="ssCities" autocomplete="off" placeholder="e.g. Delhi" value="Delhi" required></div>
-<button type="button" class="ss-swap" id="ssSwap" aria-label="Swap start and destination" title="Swap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4m4 4H7"/></svg></button>
-<div class="field"><label for="tripTo">Destination</label><input class="input" id="tripTo" list="ssCities" autocomplete="off" placeholder="e.g. Manali" value="Manali" required></div>
-</div>
-<datalist id="ssCities"></datalist>
-<div class="ss-quick" id="ssQuick" aria-label="Popular routes">
-<span>Try:</span>
-<button type="button" data-from="Delhi" data-to="Manali">Delhi → Manali</button>
-<button type="button" data-from="Delhi" data-to="Jaipur">Delhi → Jaipur</button>
-<button type="button" data-from="Delhi" data-to="Agra">Delhi → Agra</button>
-<button type="button" data-from="Delhi" data-to="Rishikesh">Delhi → Rishikesh</button>
-</div>
-<div class="field"><label for="tripDistance">Route distance (km)</label><input class="input" id="tripDistance" type="number" min="1" max="3000" value="540" required><span class="hint" id="ssDistHint">Auto-filled from the map route. You can still edit it.</span></div>
-<button class="btn btn-trip btn-lg btn-block" type="submit" id="ssTripBtn"><span class="ss-btn-label">Show route &amp; estimate journey</span> <span aria-hidden="true">↗</span></button>
-<p class="trip-disclaimer">Planning estimate only. Actual range varies with speed, terrain, weather, load and driving style. Charger availability is not live-verified.</p>
-</form>
-</div>
-</div>
-<div class="trip-results" id="tripResults" hidden aria-live="polite"></div>
-<div class="trip-flow reveal">
-<div class="trip-flow-step"><span>01</span><b>PLAN</b><p>Choose your EV, starting battery and destination.</p></div>
-<div class="trip-flow-step"><span>02</span><b>DISCOVER</b><p>Review route-relevant charging and destination parking options.</p></div>
-<div class="trip-flow-step"><span>03</span><b>RESERVE</b><p>Compare terms and request aslot where supported.</p></div>
-<div class="trip-flow-step"><span>04</span><b>ARRIVE</b><p>Use the confirmed facility and share feedback.</p></div>
-</div>
-<p class="trip-usecase"><b>Real-world use case · Delhi to Manali</b> — Estimate journey energy,review compatible charging options along the way, then look for parking or charging near your stay.</p>
-</div>
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="eyebrow"><span class="dot"></span> Plan the journey, not just the charge</span>
+      <h2 class="h-sec">Every stop, <span class="trip-highlight">thought through.</span></h2>
+      <p class="h-sub">Enter your EV and destination to estimate energy needs and map out smarter charging breaks. Built for journeys like Delhi to Manali.</p>
+    </div>
+    <div class="trip-shell reveal">
+      <div class="trip-intro trip-map-wrap">
+        <div class="ss-map" id="ssTripMap" role="application" aria-label="Trip route map"></div>
+        <div class="ss-map-badge"><span class="badge badge-glass">SPACE SHARE · LIVE ROUTE</span></div>
+        <div class="ss-map-empty" id="ssMapEmpty"><b>Your route appears here</b><span>Choose a start and a destination, then hit &ldquo;Show route&rdquo;.</span></div>
+        <div class="ss-map-info" id="ssMapInfo" hidden>
+          <div><b id="ssMiDist">--</b><span>distance</span></div>
+          <div><b id="ssMiTime">--</b><span>drive time</span></div>
+          <div><b id="ssMiStops">--</b><span>charge stops</span></div>
+        </div>
+      </div>
+      <div class="trip-form-panel">
+        <div class="trip-form-head"><div><span class="eyebrow">01 / YOUR JOURNEY</span><h3>Build your trip</h3></div><span class="trip-step">ESTIMATE</span></div>
+        <form id="tripPlannerForm" class="trip-form">
+          <div class="field"><label for="tripVehicle">Your EV model</label>
+            <select class="select" id="tripVehicle" required>
+              <option value="40">Tata Nexon EV (40.5 kWh)</option>
+              <option value="45">Tata Curvv EV (45 kWh)</option>
+              <option value="60">MG ZS EV (50.3 kWh)</option>
+              <option value="72">Hyundai Kona Electric (39.2 kWh)</option>
+              <option value="50">Other EV / custom estimate (50 kWh)</option>
+            </select>
+          </div>
+          <div class="trip-fields">
+            <div class="field"><label for="tripBattery">Current battery (%)</label><input class="input" id="tripBattery" type="number" min="5" max="100" value="90" required></div>
+            <div class="field"><label for="tripEfficiency">Efficiency (km/kWh)</label><input class="input" id="tripEfficiency" type="number" min="2" max="12" step=".1" value="6" required></div>
+          </div>
+          <div class="trip-fields route-fields">
+            <div class="field"><label for="tripFrom">Start point</label><input class="input" id="tripFrom" list="ssCities" autocomplete="off" placeholder="e.g. Delhi" value="Delhi" required></div>
+            <button type="button" class="ss-swap" id="ssSwap" aria-label="Swap start and destination" title="Swap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4m4 4H7"/></svg></button>
+            <div class="field"><label for="tripTo">Destination</label><input class="input" id="tripTo" list="ssCities" autocomplete="off" placeholder="e.g. Manali" value="Manali" required></div>
+          </div>
+          <datalist id="ssCities"></datalist>
+          <div class="ss-quick" id="ssQuick" aria-label="Popular routes">
+            <span>Try:</span>
+            <button type="button" data-from="Delhi" data-to="Manali">Delhi → Manali</button>
+            <button type="button" data-from="Delhi" data-to="Jaipur">Delhi → Jaipur</button>
+            <button type="button" data-from="Delhi" data-to="Agra">Delhi → Agra</button>
+            <button type="button" data-from="Delhi" data-to="Rishikesh">Delhi → Rishikesh</button>
+          </div>
+          <div class="field"><label for="tripDistance">Route distance (km)</label><input class="input" id="tripDistance" type="number" min="1" max="3000" value="540" required><span class="hint" id="ssDistHint">Auto-filled from the map route. You can still edit it.</span></div>
+          <button class="btn btn-trip btn-lg btn-block" type="submit" id="ssTripBtn"><span class="ss-btn-label">Show route &amp; estimate journey</span> <span aria-hidden="true">↗</span></button>
+          <p class="trip-disclaimer">Planning estimate only. Actual range varies with speed, terrain, weather, load and driving style. Charger availability is not live-verified.</p>
+        </form>
+      </div>
+    </div>
+    <div class="trip-results" id="tripResults" hidden aria-live="polite"></div>
+    <div class="trip-flow reveal">
+      <div class="trip-flow-step"><span>01</span><b>PLAN</b><p>Choose your EV, starting battery and destination.</p></div>
+      <div class="trip-flow-step"><span>02</span><b>DISCOVER</b><p>Review route-relevant charging and destination parking options.</p></div>
+      <div class="trip-flow-step"><span>03</span><b>RESERVE</b><p>Compare terms and request a slot where supported.</p></div>
+      <div class="trip-flow-step"><span>04</span><b>ARRIVE</b><p>Use the confirmed facility and share feedback.</p></div>
+    </div>
+    <p class="trip-usecase"><b>Real-world use case · Delhi to Manali</b> — Estimate journey energy, review compatible charging options along the way, then look for parking or charging near your stay.</p>
+  </div>
 </section>
+
 <section class="section sec-dark on-dark" id="host">
-<div class="container">
-<div class="sec-head center reveal">
-<span class="eyebrow"><span class="dot"></span> For Hosts</span>
-<h2 class="h-sec">An Empty Parking Spot<br>Could Be Your Next Income Stream.</h2>
-<p class="h-sub">List the parking space or EV charger you already own, set your own price and availability, and let neighbours pay you for it. It takes less than five minutes to publish a listing.</p>
-</div>
-<div class="host-wrap">
-<div class="calc-card reveal">
-<div class="calc-head">
-<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div>
-<div><h3>Earnings Calculator</h3><p>Drag the sliders to model your monthly income</p></div>
-</div>
-<div class="field">
-<label>What are you listing?</label>
-<div class="segmented" id="calcType">
-<button type="button" class="on" data-val="parking">Parking space</button>
-<button type="button" data-val="ev">EV charger</button>
-</div>
-</div>
-<div class="slider-row">
-<div class="sr-top"><span id="calcRateLbl">Hourly rate</span><output id="calcRateVal">₹50</output></div>
-<input type="range" id="calcRate" min="20" max="150" step="5" value="50" aria-label="Hourly rate">
-</div>
-<div class="slider-row">
-<div class="sr-top"><span>Booked hours per day</span><output id="calcHoursVal">5 hrs</output></div>
-<input type="range" id="calcHours" min="1" max="12" step="1" value="5" aria-label="Hoursper day">
-</div>
-<div class="slider-row">
-<div class="sr-top"><span>Days listed per week</span><output id="calcDaysVal">6 days</output></div>
-<input type="range" id="calcDays" min="1" max="7" step="1" value="6" aria-label="Days perweek">
-</div>
-<div class="calc-result">
-<div class="cr-main"><span>Estimated net earnings</span><b id="calcNet" class="num">₹6,500</b></div>
-<div class="cr-side">
-Gross <b id="calcGross" class="num">₹7,150</b><br>
-SpaceShare service fee <b id="calcFee" class="num">₹650</b> (10%)
-</div>
-</div>
-<p class="calc-note">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.73h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
-Estimates only — not guaranteed income. Actual bookings depend on demand, location, season and your pricing. Based on a 30-day month and a 10% platform service fee.
-</p>
-</div>
-<div class="host-points reveal d1">
-<div class="host-point">
-<div class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16v-5.5a2.5 2.5 0 0 1 5 0V16"/></svg></div>
-<div><b>Publish in under 5 minutes</b><p>Three taps to describe your space, set a price andgo live. No paperwork, no property managers, no middlemen.</p></div>
-</div>
-<div class="host-point">
-<div class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></div>
-<div><b>You control everything</b><p>Your rate, your hours, your rules. Pause listings anytime, approve guests from your own society, and block dates you need for family.</p></div>
-</div>
-<div class="host-point">
-<div class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg></div>
-<div><b>Transparent payouts</b><p>Guests pay through SpaceShare; your earnings are tracked per booking with a clear commission breakdown. Payout transfers are simulated in this prototype.</p></div>
-</div>
-<div class="host-point">
-<div class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3 8 3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-<div><b>Community-first access</b><p>Listings stay inside your residential community network — verified residents only, so your visitors' parking stays predictable.</p></div>
-</div>
-</div>
-</div>
-<!-- WIZARD -->
-<div class="wizard reveal" id="wizard">
-<aside class="wz-side">
-<h3>List your space</h3>
-<p class="wz-sub">Six quick steps · demo prototype</p>
-<div class="wz-step" data-step="1"><span class="ws-n">1</span> What you're listing <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
-<div class="wz-step" data-step="2"><span class="ws-n">2</span> Location <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
-<div class="wz-step" data-step="3"><span class="ws-n">3</span> Details <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
-<div class="wz-step" data-step="4"><span class="ws-n">4</span> Pricing <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
-<div class="wz-step" data-step="5"><span class="ws-n">5</span> Photos <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
-<div class="wz-step" data-step="6"><span class="ws-n">6</span> Preview &amp; publish <svgclass="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
-<div class="wz-progress">
-<div class="wp-bar"><i id="wzBar" style="width:16%"></i></div>
-<span id="wzPct">Step 1 of 6 · 16%</span>
-</div>
-</aside>
-<div class="wz-main" id="wzMain"><!-- rendered by JS --></div>
-</div>
-</div>
-</section>
-<!-- HOW IT WORKS -->
-<section class="section sec-white" id="how">
-<div class="container">
-<div class="sec-head center reveal">
-<span class="eyebrow"><span class="dot"></span> How SpaceShare Works</span>
-<h2 class="h-sec">Three Steps. That's It.</h2>
-<p class="h-sub">Whether you need a place to park or a place that parks money, the flow is deliberately simple.</p>
-</div>
-<div class="hiw-tabs reveal" role="tablist" aria-label="How it works audience">
-<div class="segmented" id="hiwSeg">
-<button type="button" class="on" data-val="renters">For Renters</button>
-<button type="button" data-val="hosts">For Hosts</button>
-</div>
-</div>
-<div id="hiwSteps" class="reveal d1"><!-- rendered by JS --></div>
-</div>
-</section>
-<!-- TRUST & SAFETY -->
-<section class="section sec-soft" id="trust">
-<div class="container">
-<div class="sec-head center reveal">
-<span class="eyebrow"><span class="dot"></span> Trust &amp; Safety</span>
-<h2 class="h-sec">Your Neighbourhood. Your Network. Your Trust.</h2>
-<p class="h-sub">Sharing works when everyone feels safe. SpaceShare layers community accountability with transparent platform controls.</p>
-</div>
-<div class="trust-grid">
-<div class="trust-card reveal"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 24-4"/></svg></div><b>Verified users</b><p>Residents sign up with their society details, phone andemail. The verification workflow is illustrated in this prototype — every account carries a visible trustbadge.</p></div>
-<div class="trust-card reveal d1"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div><b>Verified listings</b><p>Spacesare checked for ownership details, photos and accurate access instructions before they appear in search.</p></div>
-<div class="trust-card reveal d2"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><b>Transparent pricing</b><p>What you see is what you pay — hourly, daily or per kWh, with the service fee itemised before you confirm. No surprise surge pricing.</p></div>
-<div class="trust-card reveal"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3"y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><b>Secure booking experience</b><p>Bookings are confirmed in-app with a clear reference and receipt. In this prototype payments are simulated end-to-end, never charged.</p></div>
-<div class="trust-card reveal d1"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><b>Community-based access</b><p>Hosts can choose to share only within their own society network — your parking baynever becomes a public lot.</p></div>
-<div class="trust-card reveal d2"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg></div><b>Reviews &amp; ratings</b><p>Two-way reviews after every booking keep quality visible. Hosts and guests build a reputation with each completed visit.</p></div>
-<div class="trust-card reveal d3"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><b>Booking support</b><p>Something changed? Reschedule or cancel from your dashboard, or reach support from any booking — responses within the hour in this demo.</p></div>
-</div>
-<div class="trust-badges reveal">
-<span class="badge badge-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/></svg> ID verified (demo)</span>
-<span class="badge badge-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/></svg> Society member check (demo)</span>
-<span class="badge badge-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/></svg> Secure checkout (simulated)</span>
-<span class="badge badge-muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg> Verification flows are illustrative in this prototype</span>
-</div>
-</div>
-</section>
-<!-- IMPACT -->
-<section class="section sec-white" id="impact">
-<div class="container">
-<div class="sec-head center reveal">
-<span class="eyebrow"><span class="dot"></span> Impact</span>
-<h2 class="h-sec">Making Better Use of the<br>Spaces We Already Have.</h2>
-<p class="h-sub">Indian cities don't just need more parking and chargers built — they need thethousands of idle bays and private chargers already inside our societies to work harder. The figures below are illustrative scenarios for a single society, not company metrics.</p>
-</div>
-<div class="impact-grid">
-<div class="impact-card reveal">
-<div class="ic-fig"><span class="num" data-count="35" data-suffix="%">0%</span></div>
-<b>Better use of existing parking infrastructure</b>
-<p>Residential bays sit empty through office hours. Sharing them with neighbours can lift utilisation of existing bays by a projected ~35% in a mid-size society (illustrative scenario).</p>
-</div>
-<div class="impact-card reveal d1">
-<div class="ic-fig"><span class="num" data-count="3" data-prefix="×">0</span></div>
-<b>More accessible EV charging</b>
-<p>Private chargers are the fastest way to expand charging access without new installations —pooling them puts a charger within walking distance of far more residents (illustrative).</p>
-</div>
-<div class="impact-card reveal d2">
-<div class="ic-fig">₹<span class="num" data-count="6500" data-format="inr">0</span></div>
-<b>Additional income for residents</b>
-<p>An idle bay earning ₹50/hour for a few hours a day becomes a meaningful monthly contribution to household expenses (illustrative estimate, not guaranteed).</p>
-</div>
-<div class="impact-card reveal d3">
-<div class="ic-fig"><span class="num" data-count="18" data-prefix="−" data-suffix=" min">0</span></div>
-<b>Reduced friction in urban mobility</b>
-<p>Guaranteed bays mean fewer cars circling blocks at peak hours — less time wasted, less fuel burned, calmer society lanes (illustrative scenario).</p>
-</div>
-</div>
-<div class="impact-band reveal">
-<b>Every bay that sits empty is infrastructure we already paid for — <i>building nothing, sharingeverything.</i></b>
-<button class="btn btn-lime" data-scroll="marketplace">See spaces near you
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-</button>
-</div>
-</div>
-</section>
-<!-- TESTIMONIALS -->
-<section class="section sec-soft" id="stories">
-<div class="container">
-<div class="sec-head center reveal">
-<span class="eyebrow"><span class="dot"></span> Voices from the Neighbourhood</span>
-<h2 class="h-sec">What Sharing Feels Like</h2>
-<p class="h-sub">Sample testimonials written for this prototype — they represent the three sides of the marketplace, not real customers.</p>
-</div>
-<div class="testi-grid">
-<div class="testi-card reveal">
-<div class="tq" aria-hidden="true">&ldquo;</div>
-<div class="t-stars" aria-label="5 stars">
-<svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.8221 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 229.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 2112 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 215.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg>
-</div>
-<blockquote>Our second car leaves at 9 and returns at 7. That bay used to just sit there all day.Now it earns for us while we're at work — same society, zero effort, and the app handles the timingso there's never a clash.</blockquote>
-<div class="t-person">
-<span class="avatar lg">RM</span>
-<div><b>Rakesh M.</b><span>Parking space owner · Dwarka, New Delhi</span></div>
-</div>
-<span class="badge badge-muted" style="align-self:flex-start">Sample testimonial · prototype</span>
-</div>
-<div class="testi-card reveal d1">
-<div class="tq" aria-hidden="true">&ldquo;</div>
-<div class="t-stars" aria-label="5 stars">
-<svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.8221 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 229.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 2112 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 215.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg>
-</div>
-<blockquote>My society's only public charger always has a queue. On SpaceShare I booked a neighbour's 7.4 kW wallbox for overnight sessions — I wake up to a full battery and the host earns while they sleep. That's how charging should work.</blockquote>
-<div class="t-person">
-<span class="avatar lg">AI</span>
-<div><b>Ananya I.</b><span>EV owner · Sector 62, Noida</span></div>
-</div>
-<span class="badge badge-muted" style="align-self:flex-start">Sample testimonial · prototype</span>
-</div>
-<div class="testi-card reveal d2">
-<div class="tq" aria-hidden="true">&ldquo;</div>
-<div class="t-stars" aria-label="5 stars">
-<svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.8221 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 229.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 2112 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 215.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg>
-</div>
-<blockquote>I pay ₹2,800 a month for a bay two buildings away. On SpaceShare I found a covered slot 300 metres from my flat at nearly half that, with a verified host and clear entry instructions. I stopped circling the block every evening.</blockquote>
-<div class="t-person">
-<span class="avatar lg">KS</span>
-<div><b>Kabir S.</b><span>Resident renting parking · Indirapuram, Ghaziabad</span></div>
-</div>
-<span class="badge badge-muted" style="align-self:flex-start">Sample testimonial · prototype</span>
-</div>
-</div>
-</div>
-</section>
-<!-- FAQ -->
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow"><span class="dot"></span> For Hosts</span>
+        <h2 class="h-sec">An Empty Parking Spot<br>Could Be Your Next Income Stream.</h2>
+        <p class="h-sub">List the parking space or EV charger you already own, set your own price and availability, and let neighbours pay you for it. It takes less than five minutes to publish a listing.</p>
+      </div>
+
+      <div class="host-wrap">
+        <div class="calc-card reveal">
+          <div class="calc-head">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div>
+            <div><h3>Earnings Calculator</h3><p>Drag the sliders to model your monthly income</p></div>
+          </div>
+          <div class="field">
+            <label>What are you listing?</label>
+            <div class="segmented" id="calcType">
+              <button type="button" class="on" data-val="parking">Parking space</button>
+              <button type="button" data-val="ev">EV charger</button>
+            </div>
+          </div>
+          <div class="slider-row">
+            <div class="sr-top"><span id="calcRateLbl">Hourly rate</span><output id="calcRateVal">₹50</output></div>
+            <input type="range" id="calcRate" min="20" max="150" step="5" value="50" aria-label="Hourly rate">
+          </div>
+          <div class="slider-row">
+            <div class="sr-top"><span>Booked hours per day</span><output id="calcHoursVal">5 hrs</output></div>
+            <input type="range" id="calcHours" min="1" max="12" step="1" value="5" aria-label="Hours per day">
+          </div>
+          <div class="slider-row">
+            <div class="sr-top"><span>Days listed per week</span><output id="calcDaysVal">6 days</output></div>
+            <input type="range" id="calcDays" min="1" max="7" step="1" value="6" aria-label="Days per week">
+          </div>
+          <div class="calc-result">
+            <div class="cr-main"><span>Estimated net earnings</span><b id="calcNet" class="num">₹6,500</b></div>
+            <div class="cr-side">
+              Gross <b id="calcGross" class="num">₹7,150</b><br>
+              SpaceShare service fee <b id="calcFee" class="num">₹650</b> (10%)
+            </div>
+          </div>
+          <p class="calc-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            Estimates only — not guaranteed income. Actual bookings depend on demand, location, season and your pricing. Based on a 30-day month and a 10% platform service fee.
+          </p>
+        </div>
+
+        <div class="host-points reveal d1">
+          <div class="host-point">
+            <div class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16v-5.5a2.5 2.5 0 0 1 5 0V16"/></svg></div>
+            <div><b>Publish in under 5 minutes</b><p>Three taps to describe your space, set a price and go live. No paperwork, no property managers, no middlemen.</p></div>
+          </div>
+          <div class="host-point">
+            <div class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10m6 10V4M6 20v-4"/></svg></div>
+            <div><b>You control everything</b><p>Your rate, your hours, your rules. Pause listings anytime, approve guests from your own society, and block dates you need for family.</p></div>
+          </div>
+          <div class="host-point">
+            <div class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg></div>
+            <div><b>Transparent payouts</b><p>Guests pay through SpaceShare; your earnings are tracked per booking with a clear commission breakdown. Payout transfers are simulated in this prototype.</p></div>
+          </div>
+          <div class="host-point">
+            <div class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3 8 3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <div><b>Community-first access</b><p>Listings stay inside your residential community network — verified residents only, so your visitors' parking stays predictable.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIZARD -->
+      <div class="wizard reveal" id="wizard">
+        <aside class="wz-side">
+          <h3>List your space</h3>
+          <p class="wz-sub">Six quick steps · demo prototype</p>
+          <div class="wz-step" data-step="1"><span class="ws-n">1</span> What you're listing <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+          <div class="wz-step" data-step="2"><span class="ws-n">2</span> Location <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+          <div class="wz-step" data-step="3"><span class="ws-n">3</span> Details <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+          <div class="wz-step" data-step="4"><span class="ws-n">4</span> Pricing <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+          <div class="wz-step" data-step="5"><span class="ws-n">5</span> Photos <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+          <div class="wz-step" data-step="6"><span class="ws-n">6</span> Preview &amp; publish <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+          <div class="wz-progress">
+            <div class="wp-bar"><i id="wzBar" style="width:16%"></i></div>
+            <span id="wzPct">Step 1 of 6 · 16%</span>
+          </div>
+        </aside>
+        <div class="wz-main" id="wzMain"><!-- rendered by JS --></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section sec-white" id="how">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow"><span class="dot"></span> How SpaceShare Works</span>
+        <h2 class="h-sec">Three Steps. That's It.</h2>
+        <p class="h-sub">Whether you need a place to park or a place that parks money, the flow is deliberately simple.</p>
+      </div>
+      <div class="hiw-tabs reveal" role="tablist" aria-label="How it works audience">
+        <div class="segmented" id="hiwSeg">
+          <button type="button" class="on" data-val="renters">For Renters</button>
+          <button type="button" data-val="hosts">For Hosts</button>
+        </div>
+      </div>
+      <div id="hiwSteps" class="reveal d1"><!-- rendered by JS --></div>
+    </div>
+  </section>
+
+  <!-- TRUST & SAFETY -->
+  <section class="section sec-soft" id="trust">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow"><span class="dot"></span> Trust &amp; Safety</span>
+        <h2 class="h-sec">Your Neighbourhood. Your Network. Your Trust.</h2>
+        <p class="h-sub">Sharing works when everyone feels safe. SpaceShare layers community accountability with transparent platform controls.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card reveal"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></div><b>Verified users</b><p>Residents sign up with their society details, phone and email. The verification workflow is illustrated in this prototype — every account carries a visible trust badge.</p></div>
+        <div class="trust-card reveal d1"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div><b>Verified listings</b><p>Spaces are checked for ownership details, photos and accurate access instructions before they appear in search.</p></div>
+        <div class="trust-card reveal d2"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><b>Transparent pricing</b><p>What you see is what you pay — hourly, daily or per kWh, with the service fee itemised before you confirm. No surprise surge pricing.</p></div>
+        <div class="trust-card reveal"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><b>Secure booking experience</b><p>Bookings are confirmed in-app with a clear reference and receipt. In this prototype payments are simulated end-to-end, never charged.</p></div>
+        <div class="trust-card reveal d1"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><b>Community-based access</b><p>Hosts can choose to share only within their own society network — your parking bay never becomes a public lot.</p></div>
+        <div class="trust-card reveal d2"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg></div><b>Reviews &amp; ratings</b><p>Two-way reviews after every booking keep quality visible. Hosts and guests build a reputation with each completed visit.</p></div>
+        <div class="trust-card reveal d3"><div class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><b>Booking support</b><p>Something changed? Reschedule or cancel from your dashboard, or reach support from any booking — responses within the hour in this demo.</p></div>
+      </div>
+      <div class="trust-badges reveal">
+        <span class="badge badge-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/></svg> ID verified (demo)</span>
+        <span class="badge badge-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/></svg> Society member check (demo)</span>
+        <span class="badge badge-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/></svg> Secure checkout (simulated)</span>
+        <span class="badge badge-muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg> Verification flows are illustrative in this prototype</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="section sec-white" id="impact">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow"><span class="dot"></span> Impact</span>
+        <h2 class="h-sec">Making Better Use of the<br>Spaces We Already Have.</h2>
+        <p class="h-sub">Indian cities don't just need more parking and chargers built — they need the thousands of idle bays and private chargers already inside our societies to work harder. The figures below are illustrative scenarios for a single society, not company metrics.</p>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card reveal">
+          <div class="ic-fig"><span class="num" data-count="35" data-suffix="%">0%</span></div>
+          <b>Better use of existing parking infrastructure</b>
+          <p>Residential bays sit empty through office hours. Sharing them with neighbours can lift utilisation of existing bays by a projected ~35% in a mid-size society (illustrative scenario).</p>
+        </div>
+        <div class="impact-card reveal d1">
+          <div class="ic-fig"><span class="num" data-count="3" data-prefix="×">0</span></div>
+          <b>More accessible EV charging</b>
+          <p>Private chargers are the fastest way to expand charging access without new installations — pooling them puts a charger within walking distance of far more residents (illustrative).</p>
+        </div>
+        <div class="impact-card reveal d2">
+          <div class="ic-fig">₹<span class="num" data-count="6500" data-format="inr">0</span></div>
+          <b>Additional income for residents</b>
+          <p>An idle bay earning ₹50/hour for a few hours a day becomes a meaningful monthly contribution to household expenses (illustrative estimate, not guaranteed).</p>
+        </div>
+        <div class="impact-card reveal d3">
+          <div class="ic-fig"><span class="num" data-count="18" data-prefix="−" data-suffix=" min">0</span></div>
+          <b>Reduced friction in urban mobility</b>
+          <p>Guaranteed bays mean fewer cars circling blocks at peak hours — less time wasted, less fuel burned, calmer society lanes (illustrative scenario).</p>
+        </div>
+      </div>
+      <div class="impact-band reveal">
+        <b>Every bay that sits empty is infrastructure we already paid for — <i>building nothing, sharing everything.</i></b>
+        <button class="btn btn-lime" data-scroll="marketplace">See spaces near you
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section sec-soft" id="stories">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow"><span class="dot"></span> Voices from the Neighbourhood</span>
+        <h2 class="h-sec">What Sharing Feels Like</h2>
+        <p class="h-sub">Sample testimonials written for this prototype — they represent the three sides of the marketplace, not real customers.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="tq" aria-hidden="true">&ldquo;</div>
+          <div class="t-stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg>
+          </div>
+          <blockquote>Our second car leaves at 9 and returns at 7. That bay used to just sit there all day. Now it earns for us while we're at work — same society, zero effort, and the app handles the timing so there's never a clash.</blockquote>
+          <div class="t-person">
+            <span class="avatar lg">RM</span>
+            <div><b>Rakesh M.</b><span>Parking space owner · Dwarka, New Delhi</span></div>
+          </div>
+          <span class="badge badge-muted" style="align-self:flex-start">Sample testimonial · prototype</span>
+        </div>
+        <div class="testi-card reveal d1">
+          <div class="tq" aria-hidden="true">&ldquo;</div>
+          <div class="t-stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg>
+          </div>
+          <blockquote>My society's only public charger always has a queue. On SpaceShare I booked a neighbour's 7.4 kW wallbox for overnight sessions — I wake up to a full battery and the host earns while they sleep. That's how charging should work.</blockquote>
+          <div class="t-person">
+            <span class="avatar lg">AI</span>
+            <div><b>Ananya I.</b><span>EV owner · Sector 62, Noida</span></div>
+          </div>
+          <span class="badge badge-muted" style="align-self:flex-start">Sample testimonial · prototype</span>
+        </div>
+        <div class="testi-card reveal d2">
+          <div class="tq" aria-hidden="true">&ldquo;</div>
+          <div class="t-stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l8.91-1.01L12 2Z"/></svg>
+          </div>
+          <blockquote>I pay ₹2,800 a month for a bay two buildings away. On SpaceShare I found a covered slot 300 metres from my flat at nearly half that, with a verified host and clear entry instructions. I stopped circling the block every evening.</blockquote>
+          <div class="t-person">
+            <span class="avatar lg">KS</span>
+            <div><b>Kabir S.</b><span>Resident renting parking · Indirapuram, Ghaziabad</span></div>
+          </div>
+          <span class="badge badge-muted" style="align-self:flex-start">Sample testimonial · prototype</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
 <section class="vision-band" aria-label="SpaceShare vision">
-<div class="vision-orbit orbit-one"></div><div class="vision-orbit orbit-two"></div>
-<div class="container vision-inner">
-<span class="eyebrow"><span class="dot"></span> THE VISION</span>
-<h2>One journey.<br><em>Every stop. Sorted.</em></h2>
-<p>Make every EV journey more predictable by connecting the places people need to charge, parkand stop — through one trusted mobility layer.</p>
-<div class="vision-motto" aria-label="SpaceShare motto">
-<div class="motto-track"><span>PLAN SMARTER</span><b>✳</b><span>CHARGE EASIER</span><b>✳</b><span>PARK BETTER</span><b>✳</b><span>TRAVEL FURTHER</span><b>✳</b><span>PLAN SMARTER</span><b>✳</b><span>CHARGE EASIER</span><b>✳</b><span>PARK BETTER</span><b>✳</b><span>TRAVEL FURTHER</span><b>✳</b></div>
-</div>
-<div class="vision-signoff"><span class="vision-logo logo-mark" style="background-color:transparent;width:34px;height:36px"></span><span>SpaceShare</span><small>One Journey.Every Stop. Sorted.</small></div>
-</div>
+  <div class="vision-orbit orbit-one"></div><div class="vision-orbit orbit-two"></div>
+  <div class="container vision-inner">
+    <span class="eyebrow"><span class="dot"></span> THE VISION</span>
+    <h2>One journey.<br><em>Every stop. Sorted.</em></h2>
+    <p>Make every EV journey more predictable by connecting the places people need to charge, park and stop — through one trusted mobility layer.</p>
+    <div class="vision-motto" aria-label="SpaceShare motto">
+      <div class="motto-track"><span>PLAN SMARTER</span><b>✳</b><span>CHARGE EASIER</span><b>✳</b><span>PARK BETTER</span><b>✳</b><span>TRAVEL FURTHER</span><b>✳</b><span>PLAN SMARTER</span><b>✳</b><span>CHARGE EASIER</span><b>✳</b><span>PARK BETTER</span><b>✳</b><span>TRAVEL FURTHER</span><b>✳</b></div>
+    </div>
+    <div class="vision-signoff"><span class="vision-logo logo-mark" style="background-color:transparent;width:34px;height:36px"></span><span>SpaceShare</span><small>One Journey. Every Stop. Sorted.</small></div>
+  </div>
 </section>
-<section class="section sec-light" id="faq">
-<div class="container">
-<div class="sec-head center reveal">
-<span class="eyebrow"><span class="dot"></span> FAQ</span>
-<h2 class="h-sec">Questions, Answered.</h2>
-</div>
-<div class="faq-wrap reveal" id="faqWrap">
-<div class="faq-item">
-<button class="faq-q" aria-expanded="false">What is SpaceShare?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
-<div class="faq-a"><p>SpaceShare is a peer-to-peer residential marketplace where residents rent out unused parking spaces and privately owned EV charging stations to other residents. One neighbour's idle bay becomes another neighbour's convenient parking — and an income stream forits owner. We're launching first across Delhi NCR.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" aria-expanded="false">How can I rent my parking space?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
-<div class="faq-a"><p>Use the <a href="#host" data-scroll="host" style="font-weight:800;text-decoration:underline;text-underline-offset:3px">List Your Space</a> flow: pick "Parking Space", addyour society and address, describe covered/open access and vehicle type, set hourly, daily or monthly pricing, upload photos and publish. Most listings go live the same day after a quick review.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" aria-expanded="false">Can I list my personal EV charger?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
-<div class="faq-a"><p>Yes. Any privately owned charger — an AC wallbox or a faster DC unit —can be listed with its brand, connector type (Type 2, CCS2, Bharat AC/DC), charging capacity and per-kWh or per-session price. You set the hours it's shareable, so your own car always gets charged first.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" aria-expanded="false">How does booking work?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
-<div class="faq-a"><p>Search by location, filter by category, price and availability, then open alisting to see photos, host details and a live calendar. Pick a date and time slot, confirm the summary, and you receive a booking reference with entry instructions. The whole flow runs on sample data in this prototype.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" aria-expanded="false">How do payments work?<span class="fq-ic"><svgviewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
-<div class="faq-a"><p>Guests pay in-app at the time of booking; hosts receive their earnings after each completed visit, with the 10% service fee shown transparently on every receipt. In this prototype all checkout amounts are calculated exactly as they would be at launch, but no payment isactually processed.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" aria-expanded="false">Can I cancel a booking?<span class="fq-ic"><svgviewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
-<div class="faq-a"><p>Yes. Upcoming bookings can be cancelled or rescheduled from your dashboard until shortly before the slot begins; the exact cut-off is shown on each booking. Hosts canalso release their bay for dates they need, and guests are refunded in full within the free-cancellation window.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" aria-expanded="false">Is SpaceShare available in my city?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
-<div class="faq-a"><p>We're starting with Delhi NCR — Dwarka, Rohini, Noida, Ghaziabad andGurugram are the launch localities shown in this demo. If you're elsewhere in India, listings for yourcity are on the roadmap; metro societies with EV owners get priority in the rollout queue.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q" aria-expanded="false">How does SpaceShare ensure trust and safety?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
-<div class="faq-a"><p>Layered by design: verified resident profiles, reviewed listings with realphotos, two-way ratings after every booking, transparent itemised pricing and in-app support on every booking. Hosts can restrict bookings to their own society network. Note that the verification and security integrations shown here are illustrative, not yet live.</p></div>
-</div>
-</div>
-<p class="faq-more">Still curious? Write to <a href="#" data-toast="Prototype: our inbox isn't wired up yet — this is a static demo.">hello@spaceshare.in</a> and we'll get back within a day.</p>
-</div>
-</section>
+
+  <section class="section sec-light" id="faq">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow"><span class="dot"></span> FAQ</span>
+        <h2 class="h-sec">Questions, Answered.</h2>
+      </div>
+      <div class="faq-wrap reveal" id="faqWrap">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What is SpaceShare?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>SpaceShare is a peer-to-peer residential marketplace where residents rent out unused parking spaces and privately owned EV charging stations to other residents. One neighbour's idle bay becomes another neighbour's convenient parking — and an income stream for its owner. We're launching first across Delhi NCR.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How can I rent my parking space?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Use the <a href="#host" data-scroll="host" style="font-weight:800;text-decoration:underline;text-underline-offset:3px">List Your Space</a> flow: pick "Parking Space", add your society and address, describe covered/open access and vehicle type, set hourly, daily or monthly pricing, upload photos and publish. Most listings go live the same day after a quick review.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I list my personal EV charger?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Yes. Any privately owned charger — an AC wallbox or a faster DC unit — can be listed with its brand, connector type (Type 2, CCS2, Bharat AC/DC), charging capacity and per-kWh or per-session price. You set the hours it's shareable, so your own car always gets charged first.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How does booking work?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Search by location, filter by category, price and availability, then open a listing to see photos, host details and a live calendar. Pick a date and time slot, confirm the summary, and you receive a booking reference with entry instructions. The whole flow runs on sample data in this prototype.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do payments work?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Guests pay in-app at the time of booking; hosts receive their earnings after each completed visit, with the 10% service fee shown transparently on every receipt. In this prototype all checkout amounts are calculated exactly as they would be at launch, but no payment is actually processed.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I cancel a booking?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Yes. Upcoming bookings can be cancelled or rescheduled from your dashboard until shortly before the slot begins; the exact cut-off is shown on each booking. Hosts can also release their bay for dates they need, and guests are refunded in full within the free-cancellation window.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is SpaceShare available in my city?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>We're starting with Delhi NCR — Dwarka, Rohini, Noida, Ghaziabad and Gurugram are the launch localities shown in this demo. If you're elsewhere in India, listings for your city are on the roadmap; metro societies with EV owners get priority in the rollout queue.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How does SpaceShare ensure trust and safety?<span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Layered by design: verified resident profiles, reviewed listings with real photos, two-way ratings after every booking, transparent itemised pricing and in-app support on every booking. Hosts can restrict bookings to their own society network. Note that the verification and security integrations shown here are illustrative, not yet live.</p></div>
+        </div>
+      </div>
+      <p class="faq-more">Still curious? Write to <a href="#" data-toast="Prototype: our inbox isn't wired up yet — this is a static demo.">hello@spaceshare.in</a> and we'll get back within a day.</p>
+    </div>
+  </section>
+
 </main>
+
 <!-- ============ DASHBOARD VIEW ============ -->
 <main id="viewDashboard" class="dash-page" hidden>
-<div class="container">
-<div class="dash-head">
-<div>
-<h2 id="dashGreeting">Good evening, Aarav</h2>
-<p class="dh-sub" id="dashDate"></p>
-</div>
-<button class="btn btn-ghost btn-sm" id="dashLogout">Log out (demo)</button>
-</div>
-<div class="dash-banner">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
-Demo dashboard — bookings, earnings and payments below are realistic sample data, not real transactions.
-</div>
-<div class="dash-layout">
-<aside class="dash-side" id="dashSide" aria-label="Dashboard sections">
-<button class="on" data-tab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3"y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Overview</button>
-<button data-tab="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> My Bookings</button>
-<button data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Saved Spaces <span class="ds-badge" id="savedBadge">0</span></button>
-<button data-tab="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg> Payments</button>
-<button data-tab="listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg> My Listings</button>
-<button data-tab="earnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg> Earnings</button>
-<button data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg> Profile Settings</button>
-</aside>
-<div class="dash-main" id="dashMain"></div>
-</div>
-</div>
+  <div class="container">
+    <div class="dash-head">
+      <div>
+        <h2 id="dashGreeting">Good evening, Aarav</h2>
+        <p class="dh-sub" id="dashDate"></p>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="dashLogout">Log out (demo)</button>
+    </div>
+    <div class="dash-banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+      Demo dashboard — bookings, earnings and payments below are realistic sample data, not real transactions.
+    </div>
+    <div class="dash-layout">
+      <aside class="dash-side" id="dashSide" aria-label="Dashboard sections">
+        <button class="on" data-tab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Overview</button>
+        <button data-tab="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> My Bookings</button>
+        <button data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Saved Spaces <span class="ds-badge" id="savedBadge">0</span></button>
+        <button data-tab="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg> Payments</button>
+        <button data-tab="listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg> My Listings</button>
+        <button data-tab="earnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg> Earnings</button>
+        <button data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg> Profile Settings</button>
+      </aside>
+      <div class="dash-main" id="dashMain"></div>
+    </div>
+  </div>
 </main>
+
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
-<div class="container">
-<div class="footer-grid">
-<div>
-<a href="#/" class="brand" data-route="#/">
-<span class="logo-mark" role="img" aria-label="SpaceShare logo"></span><span class="logo-word" role="img" aria-label="SpaceShare"></span>
-</a>
-<p class="f-tag">The peer-to-peer marketplace for residential parking spaces and private EV chargers. <strong style="color:#fff">Unlock the Space Around You.</strong></p>
-<div class="f-social" aria-label="Social media">
-<button data-toast="Prototype: social profiles open here at launch." aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2.6h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H1.9l7.9-9.1L1.5 2.6h7l4.8 6.3 5.6-6.3Zm-1.2 18h1.9L7.6 4.5H5.6l12.1 16.1Z"/></svg></button>
-<button data-toast="Prototype: social profiles open here at launch." aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></button>
-<button data-toast="Prototype: social profiles open here at launch." aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.8H3V21h3.5V8.8ZM4.7 7.2A2.1 2.1 0 1 0 4.7 3a2.1 2.1 0 0 0 0 4.2ZM21 13.4c0-3.3-1.8-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.8H10V21h3.5v-6.7c0-1.6.7-2.6 2.1-2.6s2 .9 2 2.6V21H21v-7.6Z"/></svg></button>
-<button data-toast="Prototype: social profiles open here at launch." aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.4 3.6 12 3.6 12 3.6s-4.4 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.3 7.6.3s4.4 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8ZM9.7 15V8.4l6.2 3.3-6.2 3.3Z"/></svg></button>
-</div>
-</div>
-<div class="f-col">
-<h5>Company</h5>
-<ul>
-<li><a href="#" data-toast="Prototype: About Us page coming soon.">About Us</a></li>
-<li><a href="#" data-toast="Prototype: Contact page coming soon — write to hello@spaceshare.in.">Contact</a></li>
-<li><a href="#impact" data-scroll="impact">Impact</a></li>
-</ul>
-</div>
-<div class="f-col">
-<h5>Explore</h5>
-<ul>
-<li><a href="#marketplace" data-scroll="marketplace" data-cat="parking">Explore Parking</a></li>
-<li><a href="#marketplace" data-scroll="marketplace" data-cat="ev">Explore EV Charging</a></li>
-<li><a href="#trip-planner" data-scroll="trip-planner">AI Trip Planner</a></li>
-<li><a href="#host" data-scroll="host">List Your Space</a></li>
-<li><a href="#how" data-scroll="how">How It Works</a></li>
-<li><a href="#faq" data-scroll="faq">FAQ</a></li>
-</ul>
-</div>
-<div class="f-col">
-<h5>Account</h5>
-<ul>
-<li><a href="#/dashboard" data-route="#/dashboard">My Dashboard</a></li>
-<li><a href="#" data-auth>Login / Sign up</a></li>
-<li><a href="#trust" data-scroll="trust">Trust &amp; Safety</a></li>
-</ul>
-</div>
-</div>
-<div class="footer-bottom">
-<span>© 2026 SpaceShare (prototype) · Made for Delhi NCR, with <span style="color:var(--lime)">⚡</span> for better cities.</span>
-<div class="fb-links">
-<button data-legal="privacy">Privacy Policy</button>
-<button data-legal="terms">Terms &amp; Conditions</button>
-</div>
-</div>
-</div>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#/" class="brand" data-route="#/">
+          <span class="logo-mark" role="img" aria-label="SpaceShare logo"></span><span class="logo-word" role="img" aria-label="SpaceShare"></span>
+        </a>
+        <p class="f-tag">The peer-to-peer marketplace for residential parking spaces and private EV chargers. <strong style="color:#fff">Unlock the Space Around You.</strong></p>
+        <div class="f-social" aria-label="Social media">
+          <button data-toast="Prototype: social profiles open here at launch." aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2.6h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H1.9l7.9-9.1L1.5 2.6h7l4.8 6.3 5.6-6.3Zm-1.2 18h1.9L7.6 4.5H5.6l12.1 16.1Z"/></svg></button>
+          <button data-toast="Prototype: social profiles open here at launch." aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></button>
+          <button data-toast="Prototype: social profiles open here at launch." aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.8H3V21h3.5V8.8ZM4.7 7.2A2.1 2.1 0 1 0 4.7 3a2.1 2.1 0 0 0 0 4.2ZM21 13.4c0-3.3-1.8-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.8H10V21h3.5v-6.7c0-1.6.7-2.6 2.1-2.6s2 .9 2 2.6V21H21v-7.6Z"/></svg></button>
+          <button data-toast="Prototype: social profiles open here at launch." aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.4 3.6 12 3.6 12 3.6s-4.4 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.3 7.6.3s4.4 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8ZM9.7 15V8.4l6.2 3.3-6.2 3.3Z"/></svg></button>
+        </div>
+      </div>
+      <div class="f-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#" data-toast="Prototype: About Us page coming soon.">About Us</a></li>
+          <li><a href="#" data-toast="Prototype: Contact page coming soon — write to hello@spaceshare.in.">Contact</a></li>
+          <li><a href="#impact" data-scroll="impact">Impact</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#marketplace" data-scroll="marketplace" data-cat="parking">Explore Parking</a></li>
+          <li><a href="#marketplace" data-scroll="marketplace" data-cat="ev">Explore EV Charging</a></li>
+          <li><a href="#trip-planner" data-scroll="trip-planner">AI Trip Planner</a></li>
+          <li><a href="#host" data-scroll="host">List Your Space</a></li>
+          <li><a href="#how" data-scroll="how">How It Works</a></li>
+          <li><a href="#faq" data-scroll="faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>Account</h5>
+        <ul>
+          <li><a href="#/dashboard" data-route="#/dashboard">My Dashboard</a></li>
+          <li><a href="#" data-auth>Login / Sign up</a></li>
+          <li><a href="#trust" data-scroll="trust">Trust &amp; Safety</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SpaceShare (prototype) · Made for Delhi NCR, with <span style="color:var(--lime)">⚡</span> for better cities.</span>
+      <div class="fb-links">
+        <button data-legal="privacy">Privacy Policy</button>
+        <button data-legal="terms">Terms &amp; Conditions</button>
+      </div>
+    </div>
+  </div>
 </footer>
+
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 <div id="modalRoot"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
 
-<script src="script.js"></script>
 </body>
 </html>
