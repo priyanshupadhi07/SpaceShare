@@ -98,6 +98,9 @@ window.SS_IMG = {
 
 /* ===== js/core.js ===== */
 /* ---------- icons ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
 const IC = {
   park:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16v-5.5a2.5 2.5 0 0 1 5 0V16"/>',
   bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>',

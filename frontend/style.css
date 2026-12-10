@@ -1937,3 +1937,68 @@ body{overflow-x:clip}
 .ss-safe-spot-toast b,.ss-safe-spot-toast small{display:block}.ss-safe-spot-toast b{font-size:.78rem}.ss-safe-spot-toast small{margin-top:3px;color:#668071;font-size:.66rem}
 @media(max-width:1100px){.nav-links a[data-cat="ev"]{display:none}}
 @media(max-width:700px){.ss-safe-spot-toast{top:12%;max-width:calc(100% - 24px);white-space:normal;width:max-content}.ss-safe-spot-toast b{font-size:.7rem}}
+
+
+/* Evenly distribute navbar spacing across logo, links, and CTAs */
+.nav .container.nav-inner {
+  max-width: 1360px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand .logo-word {
+  width: 155px;
+  height: 26px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  flex: 1;
+  margin-left: 0;
+  gap: clamp(10px, 1.5vw, 24px);
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 8px 10px;
+  font-size: 0.86rem;
+}
+
+.nav-links a[data-cat="ev"]:after {
+  margin-left: 0;
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-left: 0;
+  flex: none;
+}
+
+.nav-cta .login,
+.nav-cta .getstarted,
+.nav-cta .user-chip {
+  white-space: nowrap;
+  padding-inline: 18px;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1180px) {
+  .nav-links,
+  .nav-cta .login {
+    display: none;
+  }
+  .hamburger {
+    display: inline-flex;
+  }
+}
