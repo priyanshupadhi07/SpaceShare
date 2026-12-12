@@ -903,7 +903,14 @@
 <div id="modalRoot"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<!-- Local runtime config (publishable key only). Copy .ss_env.local.example.js
+     to .ss_env.local.js. gitignored, so a missing file just means demo mode. -->
+<script src=".ss_env.local.js"></script>
 <script src="app.js"></script>
+<!-- Member 1 overlay: loads AFTER app.js and swaps the SpaceShareAPI seam.
+     app.js itself is untouched. If the backend is down the demo still works. -->
+<script src="ss-backend.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,5 @@
+# SpaceShare frontend local runtime config.
+# .ss_env.local.js holds this machine's Supabase keys and must never be committed.
+# .ss_env.local.example.js is the committed template and is deliberately kept.
+.ss_env.local.js
+.ss_env.*.local.js
